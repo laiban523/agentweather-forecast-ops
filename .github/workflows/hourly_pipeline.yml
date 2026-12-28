@@ -1,0 +1,99 @@
+name: Hourly pipeline
+
+# Every hour: ingest the newest weather and air-quality data, then run the agent workflow
+# (Forecast -> Alert -> Drift -> Weather Report). Results are committed back to main.
+# Every 6th hour the local backlog is also synced to Hopsworks (one batch instead of one
+# ~3 minute Spark job per write). If drift is detected, the training pipeline is started.
+
+on:
+  schedule:
+    - cron: "0 * * * *"
+  workflow_dispatch:
+    inputs:
+      force_sync:
+        description: "Also sync the local backlog to Hopsworks in this run"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write     # commit data/ and models/ back to main
+  actions: write      # gh workflow run training_pipeline.yml
+
+# One writer to main at a time; a started run is never cancelled half way.
+concurrency:
+  group: agentweather-main-writes
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+  HOPSWORKS_PROJECT_NAME: ${{ secrets.HOPSWORKS_PROJECT_NAME }}
+  HOPSWORKS_HOST: ${{ secrets.HOPSWORKS_HOST }}
+  OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
+  AQICN_API_KEY: ${{ secrets.AQICN_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+
+jobs:
+  hourly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/setup-env
+
+      - name: Decide whether this run syncs to Hopsworks
+        id: sync
+        run: |
+          hour=$(date -u +%-H)
+          if [ "${{ inputs.force_sync }}" = "true" ] || [ $((hour % 6)) -eq 0 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Ingest newest data
+        id: ingest
+        continue-on-error: true      # stale data must not stop the agents from running and logging
+        run: .venv/bin/python -m src.ingestion.ingest --mode hourly --local-only
+
+      - name: Run agents (forecast, alert, drift, report)
+        id: agents
+        run: .venv/bin/python -m src.agents.run_agents --mode hourly --local-data
+
+      - name: Sync local backlog to Hopsworks (every 6th hour)
+        if: steps.sync.outputs.run == 'true'
+        continue-on-error: true      # free-tier limits must never lose the committed data
+        run: .venv/bin/python -m src.ingestion.ingest --mode sync
+
+      - name: Commit results back to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data models
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "chore(data): hourly run $(date -u +'%Y-%m-%d %H:00') UTC [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed, retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "Could not push after 5 attempts" >&2
+          exit 1
+
+      - name: Start the training pipeline (drift detected)
+        if: steps.agents.outputs.retrain_triggered == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run training_pipeline.yml --ref main
+
+      - name: Fail the run if ingestion failed
+        if: steps.ingest.outcome == 'failure'
+        run: |
+          echo "::error::Ingestion failed (data was not refreshed). Agents ran on the previous data."
+          exit 1

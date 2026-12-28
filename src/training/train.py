@@ -252,7 +252,21 @@ def _prediction_frame(split: Split, metric: str, truth, naive_pred, best: dict) 
     })
 
 
+FAMILY_STYLE = {
+    "statistical_sarimax": ("#257de0", "Statistical (SARIMAX)"),
+    "classical_random_forest": ("#f47230", "Classical ML (Random Forest)"),
+    "deep_pytorch_mlp": ("#00b894", "Deep learning (PyTorch MLP)"),
+}
+METRIC_LABELS = {
+    "aqi": "AQI", "temperature_c": "Temperature", "precipitation_mm": "Precipitation",
+    "rain_probability_pct": "Rain probability", "humidity_pct": "Humidity", "uv_index": "UV index",
+    "wind_speed": "Wind speed", "wind_direction": "Wind direction",
+}
+
+
 def _plot_skill(benchmarks: pd.DataFrame, path: Path) -> None:
+    """Grouped bars: RMSE improvement of every model family over the 24h naive baseline.
+    Uses the same palette as the EDA figures; negative bars (worse than naive) are kept."""
     import matplotlib
 
     matplotlib.use("Agg")
@@ -262,17 +276,46 @@ def _plot_skill(benchmarks: pd.DataFrame, path: Path) -> None:
     if models.empty:
         return
     table = models.pivot(index="metric", columns="model", values="rmse_improvement_vs_naive_pct")
-    fig, ax = plt.subplots(figsize=(10, 5))
-    table.plot.bar(ax=ax, width=0.8)
-    ax.axhline(0, color="black", linewidth=0.8)
-    ax.set_ylabel("RMSE improvement over 24h naive baseline (%)")
-    ax.set_xlabel("")
-    ax.set_title("Validation skill of each model family (higher is better)")
-    ax.legend(title="", fontsize=8)
-    plt.xticks(rotation=30, ha="right")
+    metrics = [m for m in METRIC_LABELS if m in table.index] + [m for m in table.index if m not in METRIC_LABELS]
+    families = [f for f in FAMILY_STYLE if f in table.columns] + [f for f in table.columns if f not in FAMILY_STYLE]
+    table = table.loc[metrics, families]
+
+    ink, muted, grid = "#191919", "#666666", "#e6e6e6"
+    fig, ax = plt.subplots(figsize=(11, 5.6))
+    fig.patch.set_facecolor("white")
+    ax.set_facecolor("white")
+    width = 0.8 / max(1, len(families))
+    x = np.arange(len(metrics))
+    for i, family in enumerate(families):
+        colour, label = FAMILY_STYLE.get(family, ("#999999", family))
+        values = table[family].to_numpy(dtype=float)
+        ax.bar(x + (i - (len(families) - 1) / 2) * width, values, width * 0.92, color=colour, label=label,
+               edgecolor="white", linewidth=1.5, zorder=3)
+    # label only the best family of each metric, so the winner reads at a glance
+    best = table.max(axis=1)
+    for j, metric in enumerate(metrics):
+        if np.isfinite(best[metric]):
+            i = int(np.nanargmax(table.loc[metric].to_numpy(dtype=float)))
+            bar_x = j + (i - (len(families) - 1) / 2) * width
+            ax.annotate(f"{best[metric]:.1f}%", (bar_x, best[metric]), xytext=(0, 4), textcoords="offset points",
+                        ha="center", va="bottom", fontsize=8.5, color=ink, fontweight="semibold")
+    ax.axhline(0, color=ink, linewidth=1.0, zorder=4)
+    ax.set_xticks(x)
+    ax.set_xticklabels([METRIC_LABELS.get(m, m) for m in metrics], fontsize=9.5, color=ink)
+    ax.set_ylabel("RMSE improvement over the 24h naive baseline (%)", fontsize=10, color=muted)
+    ax.set_title("Validation skill of each model family (higher is better)", loc="left", fontsize=13,
+                 color=ink, fontweight="semibold", pad=14)
+    ax.grid(axis="y", color=grid, linewidth=0.8, zorder=0)
+    ax.set_axisbelow(True)
+    for side in ("top", "right", "left"):
+        ax.spines[side].set_visible(False)
+    ax.spines["bottom"].set_color(grid)
+    ax.tick_params(axis="both", length=0, colors=muted)
+    ax.margins(y=0.12)
+    ax.legend(frameon=False, fontsize=9, loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=len(families))
     fig.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(path, dpi=150)
+    fig.savefig(path, dpi=150, facecolor="white")
     plt.close(fig)
 
 

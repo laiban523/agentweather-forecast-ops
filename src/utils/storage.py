@@ -106,6 +106,7 @@ LOG_SPECS = {
             "latency_ms": "REAL",
             "status": "TEXT",
             "error": "TEXT",
+            "alert_quality_score": "REAL",
         },
     ),
     DRIFT_LOG: FeatureGroupSpec(
@@ -269,7 +270,7 @@ class _HopsworksBackend:
             metrics=metrics,
             description=json.dumps(meta, default=str),
         )
-        model.save(str(artifact_path))
+        model.save(str(artifact_path), keep_original_files=True)
         return int(getattr(model, "version", 0) or 0)
 
     def best_model(self, metric: str):
@@ -299,6 +300,7 @@ class Storage:
         models_dir: Optional[Path] = None,
         hopsworks_factory: Optional[Callable[[], Any]] = None,
         force_local: Optional[bool] = None,
+        local_data: Optional[bool] = None,
     ):
         self.data_dir = Path(data_dir or config.DATA_DIR)
         self.models_dir = Path(models_dir or config.MODELS_DIR)
@@ -310,6 +312,13 @@ class Storage:
         self._hops: Any = None
         self._factory = hopsworks_factory or self._default_factory
         self._disabled_reason: Optional[str] = None
+        # local_data=True keeps the feature and log TABLES local-only (no Hopsworks reads or writes)
+        # while the Model Registry stays on Hopsworks. The hourly CI job runs this way: the repo's
+        # parquet/SQLite are the hot copy, and sync_to_hopsworks() pushes one batch every 6 hours
+        # instead of one ~3 minute Spark job per write.
+        if local_data is None:
+            local_data = os.getenv("AW_LOCAL_DATA", "").strip().lower() in ("1", "true", "yes")
+        self.local_data = bool(local_data)
 
         if force_local is None:
             force_local = os.getenv("AW_FORCE_LOCAL", "").strip().lower() in ("1", "true", "yes")
@@ -384,6 +393,12 @@ class Storage:
             self._disable(operation, exc)
             return None, False
 
+    def _table_op(self, operation: str, fn: Callable[[Any], Any]) -> tuple:
+        """Remote feature/log table read or write (skipped in local_data mode)."""
+        if self.local_data:
+            return None, False
+        return self._try_hopsworks(operation, fn)
+
     # ------------------------------------------------------------ SQLite
     @contextlib.contextmanager
     def _connect(self):
@@ -402,6 +417,11 @@ class Storage:
                 cols = ", ".join(f"{c} {t}" for c, t in spec.columns.items())
                 pk = ", ".join(spec.primary_key)
                 con.execute(f"CREATE TABLE IF NOT EXISTS {spec.name} ({cols}, PRIMARY KEY ({pk}))")
+                # Databases created by an earlier version lack newer columns: add them in place.
+                have = {row[1] for row in con.execute(f"PRAGMA table_info({spec.name})")}
+                for col, sql_type in spec.columns.items():
+                    if col not in have:
+                        con.execute(f"ALTER TABLE {spec.name} ADD COLUMN {col} {sql_type}")
 
     # ------------------------------------------------------------ features
     @staticmethod
@@ -437,7 +457,7 @@ class Storage:
             return {"rows": 0, "local": False, "hopsworks": False}
         frame = self._normalise_features(df)
         self._write_features_local(frame)
-        _, pushed = self._try_hopsworks("write_features", lambda b: b.insert(FEATURES_SPEC, frame))
+        _, pushed = self._table_op("write_features", lambda b: b.insert(FEATURES_SPEC, frame))
         return {"rows": len(frame), "local": True, "hopsworks": pushed}
 
     def read_features(
@@ -446,7 +466,7 @@ class Storage:
         end: Optional[pd.Timestamp] = None,
     ) -> pd.DataFrame:
         local = self._read_features_local()
-        remote, ok = self._try_hopsworks("read_features", lambda b: b.read(FEATURES_SPEC))
+        remote, ok = self._table_op("read_features", lambda b: b.read(FEATURES_SPEC))
         if ok and remote is not None and not remote.empty:
             frames = [f for f in (remote, local) if not f.empty]
             merged = pd.concat(frames, ignore_index=True)
@@ -489,7 +509,7 @@ class Storage:
             con.executemany(
                 f"INSERT OR REPLACE INTO {name} ({', '.join(cols)}) VALUES ({placeholders})", rows
             )
-        _, pushed = self._try_hopsworks(f"append_log:{name}", lambda b: b.insert(spec, frame))
+        _, pushed = self._table_op(f"append_log:{name}", lambda b: b.insert(spec, frame))
         return {"rows": len(frame), "local": True, "hopsworks": pushed}
 
     def _read_log_local(self, spec: FeatureGroupSpec) -> pd.DataFrame:
@@ -504,7 +524,7 @@ class Storage:
             raise KeyError(f"unknown log '{name}', expected one of {sorted(LOG_SPECS)}")
         spec = LOG_SPECS[name]
         local = self._read_log_local(spec)
-        remote, ok = self._try_hopsworks(f"read_log:{name}", lambda b: b.read(spec))
+        remote, ok = self._table_op(f"read_log:{name}", lambda b: b.read(spec))
         if ok and remote is not None and not remote.empty:
             merged = pd.concat([remote[list(spec.columns)], local], ignore_index=True)
             merged = merged.drop_duplicates(list(spec.primary_key), keep="last")

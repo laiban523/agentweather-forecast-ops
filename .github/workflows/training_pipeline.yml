@@ -1,0 +1,69 @@
+name: Training pipeline
+
+# Daily at 00:00 UTC (and whenever the Drift Agent asks for it): retrain the three model
+# families per metric, promote challengers that beat the champion on validation RMSE,
+# regenerate the SHAP/LIME explanations, write the daily weather report, commit to main.
+
+on:
+  schedule:
+    - cron: "0 0 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: agentweather-main-writes
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+  AW_LOCAL_DATA: "1"       # read/write feature and log tables locally; the Model Registry stays on Hopsworks
+  HOPSWORKS_API_KEY: ${{ secrets.HOPSWORKS_API_KEY }}
+  HOPSWORKS_PROJECT_NAME: ${{ secrets.HOPSWORKS_PROJECT_NAME }}
+  HOPSWORKS_HOST: ${{ secrets.HOPSWORKS_HOST }}
+  OPENWEATHER_API_KEY: ${{ secrets.OPENWEATHER_API_KEY }}
+  AQICN_API_KEY: ${{ secrets.AQICN_API_KEY }}
+  GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ./.github/actions/setup-env
+
+      - name: Train, benchmark and register models
+        run: .venv/bin/python -m src.training.train
+
+      - name: SHAP and LIME explanations
+        run: .venv/bin/python -m src.training.explain
+
+      - name: Daily weather report (agents)
+        run: .venv/bin/python -m src.agents.run_agents --mode daily --local-data
+
+      - name: Sync local backlog to Hopsworks
+        continue-on-error: true
+        run: .venv/bin/python -m src.ingestion.ingest --mode sync
+
+      - name: Commit results back to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data models report
+          if git diff --cached --quiet; then
+            echo "Nothing changed."
+            exit 0
+          fi
+          git commit -m "chore(models): daily training $(date -u +'%Y-%m-%d') [skip ci]"
+          for attempt in 1 2 3 4 5; do
+            if git pull --rebase --autostash origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push attempt $attempt failed, retrying..."
+            sleep $((attempt * 5))
+          done
+          echo "Could not push after 5 attempts" >&2
+          exit 1

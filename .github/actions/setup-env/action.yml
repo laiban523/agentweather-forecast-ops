@@ -1,0 +1,29 @@
+name: Set up AgentWeather environment
+description: Python 3.13 + uv (cached) + locked dependencies with the CPU-only build of PyTorch
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.13"
+
+    - uses: astral-sh/setup-uv@v6
+      with:
+        enable-cache: true
+        cache-dependency-glob: uv.lock
+
+    - name: Install locked dependencies (CPU PyTorch)
+      shell: bash
+      run: |
+        set -euo pipefail
+        # Export the exact versions from uv.lock, drop the CUDA wheels PyTorch pulls on Linux
+        # (about 3 GB we never use) and install the CPU build of torch instead.
+        uv export --frozen --no-hashes --no-emit-project --extra ml --extra agents > "$RUNNER_TEMP/req-all.txt"
+        grep -Ev '^(nvidia-|triton|cuda-)' "$RUNNER_TEMP/req-all.txt" > "$RUNNER_TEMP/req.txt"
+        uv venv .venv
+        if ! uv pip install --python .venv/bin/python --torch-backend cpu -r "$RUNNER_TEMP/req.txt"; then
+          echo "CPU torch index unavailable, falling back to the default torch wheel (large download)"
+          uv export --frozen --no-hashes --no-emit-project --extra ml --extra agents > "$RUNNER_TEMP/req.txt"
+          uv pip install --python .venv/bin/python -r "$RUNNER_TEMP/req.txt"
+        fi
+        .venv/bin/python -c "import torch, langgraph, groq, sklearn, statsmodels; print('torch', torch.__version__, '| cuda', torch.cuda.is_available())"
