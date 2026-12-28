@@ -27,6 +27,11 @@ OpenWeather free / AQICN (fallbacks) ───┴─> ingestion + imputation + d
 
 * **Hourly workflow** ingests the newest hour, forecasts the next 24 h, runs the four agents and commits the results.
 * **Training workflow** retrains daily and on drift, and promotes a challenger only if its validation RMSE is lower.
+* **Triggers.** Both workflows run on a GitHub Actions `schedule` and can also be started with `workflow_dispatch`.
+  GitHub's free scheduler is best effort and can delay or skip runs, so an external cron service (cron-job.org)
+  also calls the workflow-dispatch API every hour at minute 25 and daily at 05:40 PKT. GitHub labels those runs
+  "Manually run" because it labels every API-triggered run that way. A shared concurrency group queues
+  overlapping runs so only one writes to the repo at a time.
 * **Dashboard** (`src/dashboard/app.py`) shows the forecast, the news-style broadcast, the what-if hazard simulator,
   agent activity and MLOps panels, EDA, benchmarks, SHAP and LIME, and a grounded forecast Q&A.
 
