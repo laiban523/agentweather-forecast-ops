@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-28T09:45:10.464057+00:00",
-  "mode": "hourly",
+  "updated_at": "2026-12-28T09:56:23.888345+00:00",
+  "mode": "daily",
   "issue_time": "2026-12-28T09:00:00+00:00",
   "target_time": "2026-12-29T09:00:00+00:00",
   "forecast": {
-    "aqi": 143.10137209680283,
-    "temperature_c": 13.149113873470688,
-    "precipitation_mm": 0.057091334683379596,
-    "rain_probability_pct": 19.807244251229577,
-    "humidity_pct": 60.68340787092349,
-    "uv_index": 2.9880976749770842,
-    "wind_speed": 1.8516920205416052,
-    "wind_direction": 266.4728963171268
+    "aqi": 143.10137576174745,
+    "temperature_c": 13.14911387347069,
+    "precipitation_mm": 0.05282186087661738,
+    "rain_probability_pct": 18.6765161235183,
+    "humidity_pct": 56.890880850377854,
+    "uv_index": 3.0122785067703584,
+    "wind_speed": 1.851692020541605,
+    "wind_direction": 271.9788577204446
   },
   "models": {
     "aqi": {
@@ -30,29 +30,29 @@
     },
     "precipitation_mm": {
       "model": "deep_pytorch_mlp",
-      "version": 1,
-      "val_rmse": 0.48621317999054203,
+      "version": 2,
+      "val_rmse": 0.4843823234832253,
       "source": "local",
       "error": null
     },
     "rain_probability_pct": {
       "model": "classical_random_forest",
-      "version": 1,
-      "val_rmse": 28.710595644982778,
+      "version": 2,
+      "val_rmse": 28.691799035478,
       "source": "local",
       "error": null
     },
     "humidity_pct": {
-      "model": "deep_pytorch_mlp",
-      "version": 1,
-      "val_rmse": 10.659514943906439,
+      "model": "classical_random_forest",
+      "version": 2,
+      "val_rmse": 10.650325550923847,
       "source": "local",
       "error": null
     },
     "uv_index": {
       "model": "classical_random_forest",
-      "version": 1,
-      "val_rmse": 0.4394059964789327,
+      "version": 2,
+      "val_rmse": 0.4392163981589489,
       "source": "local",
       "error": null
     },
@@ -65,8 +65,8 @@
     },
     "wind_direction": {
       "model": "deep_pytorch_mlp",
-      "version": 1,
-      "val_rmse": 62.31014223712008,
+      "version": 2,
+      "val_rmse": 60.69850826402916,
       "source": "local",
       "error": null
     }
@@ -77,7 +77,7 @@
       "label": "Air quality",
       "metric": "aqi",
       "severity": "advisory",
-      "value": 143.10137209680283,
+      "value": 143.10137576174745,
       "threshold": 101.0,
       "unit": "AQI",
       "direction": "above",
@@ -196,7 +196,7 @@
   "retrain_triggered": false,
   "errors": [],
   "llm": {
-    "calls": 3,
+    "calls": 1,
     "failed": 0,
     "failures": []
   },
@@ -230,11 +230,11 @@
     "quality_score": 96.7
   },
   "report": {
-    "text": "Islamabad Awaits Mild Day with Elevated Air\u2011Quality Advisory  \n\nTemperatures will hover at 13.1 \u00b0C with a heat index also at 13.1 \u00b0C. Light rain is possible, at 0.06 mm/h, and the chance of precipitation stands at 20 %. Humidity will be 61 % and the UV index 3.0.  \n\nWinds will be light from the west at 1.9 m/s, blowing from 266\u00b0.  \n\nAir\u2011quality advisory in force: limit prolonged outdoor activity as the AQI of 143 AQI is at or above the 101 threshold.",
+    "text": "Islamabad sees mild temperatures with moderate air\u2011quality concerns on Friday\n\nThe temperature will be 13.1 \u00b0C with a heat index of 13.1 \u00b0C. Humidity is expected at 57\u202f% and light winds from the west at 1.9\u202fm/s. UV index will be 3.0.\n\nPrecipitation is minimal at 0.05\u202fmm/h and the chance of rain is 19\u202f%. The air\u2011quality index stands at 143\u202fAQI, triggering an advisory. Residents should limit prolonged outdoor activities, especially for sensitive groups.\n\nOverall conditions are cool and dry, with a gentle west wind and low rain risk.",
     "source": "llm",
     "reason": "",
-    "generated_at": "2026-12-28T09:45:10.464057+00:00",
-    "trigger": "new_alert",
+    "generated_at": "2026-12-28T09:56:23.888345+00:00",
+    "trigger": "daily",
     "target_time": "2026-12-29T09:00:00+00:00"
   }
 }

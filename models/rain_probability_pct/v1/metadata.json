@@ -6,7 +6,7 @@
   "val_r2": 0.015504816983795577,
   "train_start": "2025-12-29T06:00:00+00:00",
   "train_end": "2026-11-28T07:00:00+00:00",
-  "is_champion": true,
+  "is_champion": false,
   "version": 1,
   "registered_at": "2026-12-28T08:00:18.714404+00:00",
   "artifact_file": "rain_probability_pct__classical_random_forest.joblib",
