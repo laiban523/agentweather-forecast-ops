@@ -1,0 +1,18 @@
+{
+  "metric": "temperature_c",
+  "model_family": "classical_random_forest",
+  "val_rmse": 1.5381248673990722,
+  "val_mae": 1.202131489539307,
+  "val_r2": 0.7710094777393831,
+  "train_start": "2025-12-29T06:00:00+00:00",
+  "train_end": "2026-11-28T07:00:00+00:00",
+  "is_champion": true,
+  "version": 1,
+  "registered_at": "2026-12-28T07:59:18.505587+00:00",
+  "artifact_file": "temperature_c__classical_random_forest.joblib",
+  "val_start": "2026-11-29T08:00:00+00:00",
+  "val_end": "2026-12-27T07:00:00+00:00",
+  "naive_rmse": 1.6483577686089066,
+  "gap_hours": 24,
+  "features": 85
+}

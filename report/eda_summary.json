@@ -1,0 +1,284 @@
+{
+  "city": {
+    "name": "Islamabad",
+    "lat": 33.6844,
+    "lon": 73.0479
+  },
+  "coverage": {
+    "start": "2025-12-29T06:00:00+00:00",
+    "end": "2026-12-28T07:00:00+00:00",
+    "rows": 8738,
+    "expected_hourly_rows": 8738,
+    "missing_hours": 0,
+    "duplicate_timestamps": 0,
+    "rows_with_target": 8714,
+    "live_rows_without_target": 24
+  },
+  "quality": {
+    "rows": 8738,
+    "mean_quality": 100.0,
+    "min_quality": 100.0,
+    "hours_below_100": 0,
+    "hours_below_80": 0,
+    "imputed_cells": 0,
+    "imputed_cells_pct": 0.0,
+    "fallback_cells": 0,
+    "fallback_cells_pct": 0.0,
+    "null_cells_in_raw_metrics": 0
+  },
+  "metrics": {
+    "aqi": {
+      "count": 8738,
+      "missing": 0,
+      "mean": 115.22247653925383,
+      "std": 31.333105141493842,
+      "min": 58.0,
+      "p05": 69.0,
+      "median": 111.0,
+      "p95": 165.0,
+      "max": 210.0,
+      "skew": 0.3294258158829047,
+      "outliers_iqr": {
+        "lower_fence": 12.0,
+        "upper_fence": 220.0,
+        "n": 0,
+        "pct": 0.0
+      },
+      "adf_pvalue": 5.274592714912596e-07,
+      "diurnal_peak_hour_utc": 13,
+      "diurnal_trough_hour_utc": 2,
+      "diurnal_amplitude": 26.164835164835154,
+      "monthly_mean_range": [
+        79.51805555555555,
+        157.3181818181818
+      ]
+    },
+    "temperature_c": {
+      "count": 8738,
+      "missing": 0,
+      "mean": 21.93760585946441,
+      "std": 7.8609177586967505,
+      "min": 2.8,
+      "p05": 8.8,
+      "median": 23.0,
+      "p95": 33.9,
+      "max": 41.7,
+      "skew": -0.13773353819101625,
+      "outliers_iqr": {
+        "lower_fence": -2.450000000000003,
+        "upper_fence": 45.95,
+        "n": 0,
+        "pct": 0.0
+      },
+      "adf_pvalue": 0.1772834310997718,
+      "diurnal_peak_hour_utc": 9,
+      "diurnal_trough_hour_utc": 1,
+      "diurnal_amplitude": 8.604120879120881,
+      "monthly_mean_range": [
+        10.321639784946237,
+        30.554722222222225
+      ]
+    },
+    "precipitation_mm": {
+      "count": 8738,
+      "missing": 0,
+      "mean": 0.1059510185397116,
+      "std": 0.5317105395455222,
+      "min": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 0.5,
+      "max": 10.7,
+      "skew": 8.610692044282564,
+      "outliers_iqr": {
+        "lower_fence": 0.0,
+        "upper_fence": 0.0,
+        "n": 1096,
+        "pct": 12.542915999084459
+      },
+      "adf_pvalue": 8.856688388660442e-27,
+      "diurnal_peak_hour_utc": 22,
+      "diurnal_trough_hour_utc": 16,
+      "diurnal_amplitude": 0.17637362637362636,
+      "monthly_mean_range": [
+        0.025537634408602152,
+        0.25094086021505374
+      ],
+      "dry_hours_pct": 87.45708400091554
+    },
+    "rain_probability_pct": {
+      "count": 8738,
+      "missing": 0,
+      "mean": 17.684596017395286,
+      "std": 28.75923496572291,
+      "min": 0.0,
+      "p05": 0.0,
+      "median": 0.0,
+      "p95": 88.0,
+      "max": 100.0,
+      "skew": 1.5980654806597034,
+      "outliers_iqr": {
+        "lower_fence": -37.5,
+        "upper_fence": 62.5,
+        "n": 1067,
+        "pct": 12.21103227283131
+      },
+      "adf_pvalue": 1.198997854915298e-19,
+      "diurnal_peak_hour_utc": 9,
+      "diurnal_trough_hour_utc": 17,
+      "diurnal_amplitude": 23.587912087912088,
+      "monthly_mean_range": [
+        4.78125,
+        39.865591397849464
+      ]
+    },
+    "humidity_pct": {
+      "count": 8738,
+      "missing": 0,
+      "mean": 61.90890363927672,
+      "std": 19.58216238280861,
+      "min": 9.0,
+      "p05": 27.0,
+      "median": 63.0,
+      "p95": 92.0,
+      "max": 100.0,
+      "skew": -0.30181532924065413,
+      "outliers_iqr": {
+        "lower_fence": 4.5,
+        "upper_fence": 120.5,
+        "n": 0,
+        "pct": 0.0
+      },
+      "adf_pvalue": 1.4989062136122731e-09,
+      "diurnal_peak_hour_utc": 1,
+      "diurnal_trough_hour_utc": 9,
+      "diurnal_amplitude": 28.763736263736256,
+      "monthly_mean_range": [
+        40.43817204301075,
+        79.09005376344086
+      ]
+    },
+    "uv_index": {
+      "count": 8738,
+      "missing": 0,
+      "mean": 1.711741817349508,
+      "std": 2.4773334429786753,
+      "min": 0.0,
+      "p05": 0.0,
+      "median": 0.05,
+      "p95": 7.4,
+      "max": 8.65,
+      "skew": 1.3078419973973336,
+      "outliers_iqr": {
+        "lower_fence": -4.574999999999999,
+        "upper_fence": 7.624999999999999,
+        "n": 359,
+        "pct": 4.108491645685511
+      },
+      "adf_pvalue": 0.0006592139004540122,
+      "diurnal_peak_hour_utc": 8,
+      "diurnal_trough_hour_utc": 0,
+      "diurnal_amplitude": 6.04587912087912,
+      "monthly_mean_range": [
+        0.49015151515151517,
+        2.685
+      ]
+    },
+    "wind_speed": {
+      "count": 8738,
+      "missing": 0,
+      "mean": 1.6976413366903182,
+      "std": 0.9942246462078214,
+      "min": 0.0,
+      "p05": 0.4,
+      "median": 1.54,
+      "p95": 3.5,
+      "max": 9.07,
+      "skew": 1.1243534814927476,
+      "outliers_iqr": {
+        "lower_fence": -0.9899999999999998,
+        "upper_fence": 4.209999999999999,
+        "n": 178,
+        "pct": 2.037079423208972
+      },
+      "adf_pvalue": 2.0070255840866824e-21,
+      "diurnal_peak_hour_utc": 9,
+      "diurnal_trough_hour_utc": 4,
+      "diurnal_amplitude": 0.7006868131868134,
+      "monthly_mean_range": [
+        1.2994583333333334,
+        2.1782638888888886
+      ]
+    },
+    "wind_direction": {
+      "count": 8738,
+      "missing": 0,
+      "mean": 194.12645914396887,
+      "std": 120.38702955392236,
+      "min": 0.0,
+      "p05": 14.0,
+      "median": 216.5,
+      "p95": 343.0,
+      "max": 359.0,
+      "skew": -0.16730962843381764,
+      "outliers_iqr": {
+        "lower_fence": -277.9999999999999,
+        "upper_fence": 665.9999999999998,
+        "n": 0,
+        "pct": 0.0
+      },
+      "adf_pvalue": 2.6573181975054936e-19,
+      "diurnal_peak_hour_utc": 22,
+      "diurnal_trough_hour_utc": 21,
+      "diurnal_amplitude": 358.355878658578,
+      "monthly_mean_range": [
+        10.560493250410852,
+        342.3444520037145
+      ],
+      "circular_mean_deg": 354.6108908008645,
+      "resultant_length": 0.32914827633922566
+    }
+  },
+  "top_correlations": [
+    {
+      "a": "uv_index",
+      "b": "wind_dir_cos",
+      "r": -0.6133263840614694
+    },
+    {
+      "a": "temperature_c",
+      "b": "uv_index",
+      "r": 0.5411453097651683
+    },
+    {
+      "a": "humidity_pct",
+      "b": "uv_index",
+      "r": -0.5165946505145703
+    },
+    {
+      "a": "temperature_c",
+      "b": "humidity_pct",
+      "r": -0.45872176225972466
+    },
+    {
+      "a": "temperature_c",
+      "b": "wind_dir_cos",
+      "r": -0.44619041391549363
+    },
+    {
+      "a": "precipitation_mm",
+      "b": "rain_probability_pct",
+      "r": 0.4398761534747717
+    }
+  ],
+  "figures": {
+    "distributions": "C:\\Users\\MABC\\Downloads\\agentweather_phase1\\agentweather\\report\\figures\\eda\\distributions.png",
+    "outliers": "C:\\Users\\MABC\\Downloads\\agentweather_phase1\\agentweather\\report\\figures\\eda\\outliers_boxplots.png",
+    "diurnal": "C:\\Users\\MABC\\Downloads\\agentweather_phase1\\agentweather\\report\\figures\\eda\\diurnal_cycles.png",
+    "seasonal": "C:\\Users\\MABC\\Downloads\\agentweather_phase1\\agentweather\\report\\figures\\eda\\seasonal_cycles.png",
+    "timeseries": "C:\\Users\\MABC\\Downloads\\agentweather_phase1\\agentweather\\report\\figures\\eda\\daily_timeseries.png",
+    "quality": "C:\\Users\\MABC\\Downloads\\agentweather_phase1\\agentweather\\report\\figures\\eda\\missingness_quality.png",
+    "correlation": "C:\\Users\\MABC\\Downloads\\agentweather_phase1\\agentweather\\report\\figures\\eda\\correlation_heatmap.png",
+    "autocorrelation": "C:\\Users\\MABC\\Downloads\\agentweather_phase1\\agentweather\\report\\figures\\eda\\autocorrelation.png"
+  }
+}

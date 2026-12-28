@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+# data/ and models/ are committed on purpose: the Actions workflows (Phase 3)
+# commit the local fallback storage back to the repo so it survives between runs.
+data/*.tmp
+data/*.parquet.tmp
