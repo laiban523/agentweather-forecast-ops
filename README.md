@@ -1,7 +1,5 @@
 # AgentWeather (Islamabad, Pakistan)
 
-> ## Live dashboard: [LIVE_DASHBOARD_URL]
-
 [![Hourly pipeline](https://github.com/laiban523/agentweather-forecast-ops/actions/workflows/hourly_pipeline.yml/badge.svg)](https://github.com/laiban523/agentweather-forecast-ops/actions/workflows/hourly_pipeline.yml)
 [![Training pipeline](https://github.com/laiban523/agentweather-forecast-ops/actions/workflows/training_pipeline.yml/badge.svg)](https://github.com/laiban523/agentweather-forecast-ops/actions/workflows/training_pipeline.yml)
 
