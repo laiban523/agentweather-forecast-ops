@@ -36,6 +36,7 @@ agents = [
     { name = "scipy", version = "1.18.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
 ]
 dashboard = [
+    { name = "jinja2" },
     { name = "plotly" },
     { name = "streamlit", version = "1.65.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "streamlit", version = "1.69.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
@@ -65,6 +66,7 @@ dev = [
 requires-dist = [
     { name = "groq", marker = "extra == 'agents'", specifier = ">=0.11" },
     { name = "hopsworks", extras = ["python"], specifier = ">=5.2,<5.3" },
+    { name = "jinja2", marker = "extra == 'dashboard'", specifier = ">=3.1" },
     { name = "joblib", marker = "extra == 'ml'", specifier = ">=1.3" },
     { name = "langchain-core", marker = "extra == 'agents'", specifier = ">=0.3" },
     { name = "langgraph", marker = "extra == 'agents'", specifier = ">=0.2" },
@@ -80,7 +82,7 @@ requires-dist = [
     { name = "scipy", marker = "extra == 'agents'", specifier = ">=1.11" },
     { name = "shap", marker = "extra == 'ml'", specifier = ">=0.45" },
     { name = "statsmodels", marker = "extra == 'ml'", specifier = ">=0.14" },
-    { name = "streamlit", marker = "extra == 'dashboard'", specifier = ">=1.35" },
+    { name = "streamlit", marker = "extra == 'dashboard'", specifier = ">=1.50" },
     { name = "torch", marker = "extra == 'ml'", specifier = ">=2.2" },
 ]
 provides-extras = ["ml", "agents", "dashboard"]

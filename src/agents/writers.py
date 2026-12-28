@@ -12,6 +12,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Optional
 
+import pandas as pd
+
 from src import config
 from src.agents import judge, rules
 from src.agents.llm import DRAFT_MODEL, GroqClient
@@ -19,7 +21,8 @@ from src.agents.llm import DRAFT_MODEL, GroqClient
 ALERT_SYSTEM = (
     f"You write official weather and air-quality alerts for {config.CITY}, {config.COUNTRY}. "
     "Rules: use ONLY the numbers in FACTS, exactly as written, and keep their units (never convert units "
-    "and never invent a number, a date or a hazard). Mention every HAZARD listed. Plain text, no markdown, "
+    "and never invent a number, a date, a weekday or a hazard; name a day of the week only as given "
+    "in FACTS). Mention every HAZARD listed. Plain text, no markdown, "
     "no emojis, no medical dosing. Reply with JSON only, with exactly three keys: "
     '"public", "sensitive_groups", "outdoor_workers". Each value is 2 to 3 short sentences of concrete '
     "advice for that audience (sensitive groups = children, the elderly, people with asthma or heart "
@@ -30,7 +33,8 @@ REPORT_SYSTEM = (
     f"You are a weather news presenter for {config.CITY}, {config.COUNTRY}. Write a short news-style "
     "weather report from the FACTS only: one headline line, then two or three short paragraphs "
     "(under 170 words in total). Use ONLY the numbers in FACTS, exactly as written, with their units; "
-    "never convert units and never invent numbers, dates or hazards. Plain text, no markdown, no emojis."
+    "never convert units and never invent numbers, dates, weekdays or hazards; name a day of the week "
+    "only as given in FACTS. Plain text, no markdown, no emojis."
 )
 
 
@@ -47,7 +51,13 @@ class AlertOutcome:
 
 
 def _facts_block(forecast: dict, hazards: list, target_time) -> str:
-    when = rules.local_time_text(target_time) if target_time is not None else "24 hours ahead"
+    if target_time is not None:
+        local = pd.Timestamp(target_time)
+        local = local.tz_localize("UTC") if local.tzinfo is None else local.tz_convert("UTC")
+        day = f"{local + pd.Timedelta(hours=rules.PKT_OFFSET_H):%A}"
+        when = f"{day} {rules.local_time_text(target_time)}"
+    else:
+        when = "24 hours ahead"
     lines = [f"City: {config.CITY}", f"Forecast valid for: {when}", "FACTS:"]
     lines += rules.facts_lines(forecast, hazards)
     if not hazards:
@@ -99,7 +109,7 @@ def produce_alert(client: GroqClient, forecast: dict, hazards: list, target_time
         texts = rules.template_alert(forecast, hazards, target_time)
         published = None
         if texts:
-            published = judge.audit_alert(texts, forecast, hazards, client=None).score
+            published = judge.audit_alert(texts, forecast, hazards, client=None, target_time=target_time).score
         return AlertOutcome(texts, "template", reason, audit, score, published, result.call_id, [reason])
 
     if not result.ok:
@@ -109,14 +119,14 @@ def produce_alert(client: GroqClient, forecast: dict, hazards: list, target_time
         client.set_quality(result.call_id, 0.0)
         return fallback("Groq reply was not valid alert JSON", None, 0.0)
 
-    audit = judge.audit_alert(parsed, forecast, hazards, client=client)
+    audit = judge.audit_alert(parsed, forecast, hazards, client=client, target_time=target_time)
     client.set_quality(result.call_id, audit.score)
     if not hazards:                                       # all-clear drafts have no template to fall back to
         return AlertOutcome(parsed if audit.passed else {}, "llm" if audit.passed else "none",
                             "" if audit.passed else "auditor rejected the all-clear draft",
                             audit.to_dict(), audit.score, audit.score, result.call_id, audit.notes)
     if not audit.passed:
-        return fallback("auditor rejected the Groq draft: " + "; ".join(audit.notes)[:200], audit.to_dict(), audit.score)
+        return fallback("auditor rejected the Groq draft: " + "; ".join(audit.notes)[:360], audit.to_dict(), audit.score)
     return AlertOutcome(parsed, "llm", "", audit.to_dict(), audit.score, audit.score, result.call_id, audit.notes)
 
 
@@ -138,7 +148,7 @@ def produce_report(client: GroqClient, forecast: dict, hazards: list, issue_time
     template = rules.template_report(forecast, hazards, target_time, alert)
     if not result.ok:
         return ReportOutcome(template, "template", f"Groq {result.status}: {result.error[:160]}", result.call_id)
-    check = judge.audit_report(result.text, forecast, hazards)
+    check = judge.audit_report(result.text, forecast, hazards, target_time)
     if not check["passed"]:
         reason = ("report quoted numbers not in the forecast: " + ", ".join(check["ungrounded_numbers"][:5])
                   if check["ungrounded_numbers"] else "empty report")

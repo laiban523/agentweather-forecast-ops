@@ -21,6 +21,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Optional
 
+import pandas as pd
+
 from src.agents import rules
 from src.agents.llm import JUDGE_MODEL, GroqClient
 
@@ -29,21 +31,43 @@ HALLUCINATION_CAP = 60.0
 W_GROUNDING, W_HAZARDS, W_AUDIENCES, W_LLM = 55.0, 20.0, 10.0, 15.0     # sums to 100
 
 HAZARD_KEYWORDS = {
-    "air_quality": ("air quality", "aqi", "pollution", "smog"),
-    "heat": ("heat", "hot", "temperature"),
-    "cold": ("cold", "freez", "frost", "temperature"),
-    "heavy_rain": ("rain", "precipitation", "downpour", "wet"),
+    "air_quality": ("air quality", "aqi", "pollution", "polluted", "smog", "haze", "particulate", "pm2", "air is", "the air", "air can", "poor air", "unhealthy air", "breath", "respirat", "outdoor air"),
+    "heat": ("heat", "hot", "temperature", "warm", "sweltering", "scorch"),
+    "cold": ("cold", "freez", "frost", "temperature", "chill", "icy"),
+    "heavy_rain": ("rain", "precipitation", "downpour", "wet", "flood", "storm", "shower"),
     "rain_likely": ("rain", "precipitation", "umbrella", "shower"),
     "high_humidity": ("humid", "muggy"),
     "low_humidity": ("dry", "humidity"),
-    "uv": ("uv", "sun", "ultraviolet"),
-    "wind": ("wind", "gust", "breeze", "gale", "storm"),
+    "uv": ("uv", "sun", "ultraviolet", "radiation"),
+    "wind": ("wind", "gust", "breeze", "gale", "storm", "blow"),
 }
 
 _DATE = re.compile(r"\b\d{4}-\d{2}-\d{2}\b")
 _CLOCK = re.compile(r"\b\d{1,2}:\d{2}\b")
 _CODE = re.compile(r"\b[A-Za-z]+\d+[A-Za-z0-9]*\b")           # N95, PM2, KN95 ...
 _NUMBER = re.compile(r"(?<![\w.])-?\d+(?:\.\d+)?")
+
+
+_WEEKDAY = re.compile(r"\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b", re.IGNORECASE)
+
+
+def allowed_weekdays(target_time) -> set:
+    """Weekday names (lower case) a text may use for the forecast time: the local (PKT) day and the
+    UTC day, which differ for late-evening UTC hours."""
+    ts = pd.Timestamp(target_time)
+    ts = ts.tz_localize("UTC") if ts.tzinfo is None else ts.tz_convert("UTC")
+    local = ts + pd.Timedelta(hours=rules.PKT_OFFSET_H)
+    return {f"{ts:%A}".lower(), f"{local:%A}".lower()}
+
+
+def ungrounded_weekdays(text: str, target_time) -> list:
+    """Weekday names in the text that are not the forecast's day (an LLM that invents 'Friday' for a
+    Tuesday forecast is hallucinating even though no number is wrong). Empty when the forecast time
+    is unknown."""
+    if target_time is None:
+        return []
+    allowed = allowed_weekdays(target_time)
+    return sorted({w.lower() for w in _WEEKDAY.findall(text)} - allowed)
 
 
 def _strip_non_claims(text: str) -> str:
@@ -107,7 +131,7 @@ def _mentions(text: str, hazard_id: str) -> bool:
     return any(k in low for k in HAZARD_KEYWORDS.get(hazard_id, (hazard_id,)))
 
 
-def deterministic_audit(alert: dict, forecast: dict, hazards: list) -> dict:
+def deterministic_audit(alert: dict, forecast: dict, hazards: list, target_time=None) -> dict:
     allowed = rules.grounding_numbers(forecast, hazards)
     bad, checked = [], 0
     missing_hazards, missing_audiences = {}, []
@@ -120,6 +144,9 @@ def deterministic_audit(alert: dict, forecast: dict, hazards: list) -> dict:
             checked += 1
             if not is_grounded(token, value, allowed):
                 bad.append({"audience": audience, "number": token})
+        for day in ungrounded_weekdays(text, target_time):
+            checked += 1
+            bad.append({"audience": audience, "number": f"weekday:{day}"})
         absent = [h.hazard_id for h in hazards if not _mentions(text, h.hazard_id)]
         if absent:
             missing_hazards[audience] = absent
@@ -162,17 +189,18 @@ def _llm_judgement(client: GroqClient, alert: dict, forecast: dict, hazards: lis
         return None, ["judge returned malformed JSON"], result.call_id
 
 
-def audit_alert(alert: dict, forecast: dict, hazards: list, client: Optional[GroqClient] = None) -> AuditResult:
+def audit_alert(alert: dict, forecast: dict, hazards: list, client: Optional[GroqClient] = None,
+                target_time=None) -> AuditResult:
     """Audit an alert (``{audience: text}``). Never raises."""
-    det = deterministic_audit(alert, forecast, hazards)
+    det = deterministic_audit(alert, forecast, hazards, target_time)
     base = (W_GROUNDING * det["grounding"] + W_HAZARDS * det["hazard_coverage"]
             + W_AUDIENCES * det["audience_coverage"]) / 100.0           # 0-85 scale
-    notes = []
+    notes, llm_issues = [], []
     llm_score, llm_state = None, "skipped"
     if client is not None:
         llm_score, issues, _ = _llm_judgement(client, alert, forecast, hazards)
         llm_state = "ok" if llm_score is not None else "unavailable"
-        notes += issues
+        llm_issues = issues
         if llm_score is None:
             notes.append("LLM judge unavailable: audited by the deterministic checks only")
     if llm_score is not None:
@@ -187,6 +215,7 @@ def audit_alert(alert: dict, forecast: dict, hazards: list, client: Optional[Gro
         notes.append("missing audiences: " + ", ".join(det["missing_audiences"]))
     for audience, ids in det["missing_hazards"].items():
         notes.append(f"{audience} does not mention: {', '.join(ids)}")
+    notes += llm_issues
     passed = (not det["ungrounded"] and not det["missing_audiences"] and not det["missing_hazards"]
               and score >= PASS_SCORE)
     return AuditResult(score=min(100.0, max(0.0, score)), passed=passed, grounding_score=det["grounding"],
@@ -195,8 +224,9 @@ def audit_alert(alert: dict, forecast: dict, hazards: list, client: Optional[Gro
                        llm_judge=llm_state, llm_score=llm_score, notes=notes)
 
 
-def audit_report(text: str, forecast: dict, hazards: list) -> dict:
-    """Light grounding check for the news-style report (numbers only)."""
+def audit_report(text: str, forecast: dict, hazards: list, target_time=None) -> dict:
+    """Light grounding check for the news-style report (numbers and weekday names)."""
     allowed = rules.grounding_numbers(forecast, hazards)
     bad = [t for t, v in extract_numbers(text) if not is_grounded(t, v, allowed)]
+    bad += [f"weekday:{d}" for d in ungrounded_weekdays(text, target_time)]
     return {"ungrounded_numbers": bad, "passed": not bad and bool(text.strip())}

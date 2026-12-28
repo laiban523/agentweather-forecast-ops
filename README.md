@@ -1,7 +1,48 @@
 # AgentWeather (Islamabad, Pakistan)
 
+> ## Live dashboard: [LIVE_DASHBOARD_URL]
+
+[![Hourly pipeline](https://github.com/laiban523/agentweather-forecast-ops/actions/workflows/hourly_pipeline.yml/badge.svg)](https://github.com/laiban523/agentweather-forecast-ops/actions/workflows/hourly_pipeline.yml)
+[![Training pipeline](https://github.com/laiban523/agentweather-forecast-ops/actions/workflows/training_pipeline.yml/badge.svg)](https://github.com/laiban523/agentweather-forecast-ops/actions/workflows/training_pipeline.yml)
+
 Agentic 24-hour forecasts for AQI, temperature, precipitation (mm + probability), humidity,
 UV index and wind (speed + direction). 10Pearls SHINE Cohort 10.
+Technical report: [report/TECHNICAL_REPORT.md](report/TECHNICAL_REPORT.md)
+
+## Architecture
+
+```
+Open-Meteo (weather, UV, air quality) ──┐
+OpenWeather free / AQICN (fallbacks) ───┴─> ingestion + imputation + data_quality_score
+                                                  │
+                         Hopsworks Feature Store ◄┴► local Parquet/SQLite mirror
+                                                  │
+        training (daily, GitHub Actions): SARIMAX | Random Forest | PyTorch MLP  vs  24h naive baseline
+                                                  │ promote only if validation RMSE improves
+                                         Model Registry (champion per metric)
+                                                  │
+ hourly (GitHub Actions): LangGraph  Forecast Agent -> Alert Agent -> Drift Agent -> Weather Report Agent
+        rules decide hazards | Groq drafts the text | LLM-as-a-Judge audits it | template fallback
+                                                  │ results committed to data/
+                                         Streamlit dashboard (reads data/ and report/)
+```
+
+* **Hourly workflow** ingests the newest hour, forecasts the next 24 h, runs the four agents and commits the results.
+* **Training workflow** retrains daily and on drift, and promotes a challenger only if its validation RMSE is lower.
+* **Dashboard** (`src/dashboard/app.py`) shows the forecast, the news-style broadcast, the what-if hazard simulator,
+  agent activity and MLOps panels, EDA, benchmarks, SHAP and LIME, and a grounded forecast Q&A.
+
+## Run the dashboard
+
+```bash
+uv sync --extra ml --extra agents --extra dashboard --group dev
+uv run streamlit run src/dashboard/app.py
+```
+Put `GROQ_API_KEY` in `.env` to let the simulator and the Q&A call Groq live. Without it they use the
+deterministic template fallback. On Streamlit Community Cloud use `requirements.txt` and add the key under
+Settings > Secrets (`GROQ_API_KEY = "..."`).
+
+
 
 **Phase 1:** repo scaffold, unified storage with Hopsworks fallback, hourly
 ingestion / backfill, imputation, data-quality score, leakage-free features, tests.
@@ -50,47 +91,18 @@ its validation RMSE is lower than both the baseline and the current champion (re
 same window). Wind direction is modelled as sin/cos and rebuilt into degrees with circular errors.
 Use `--local-only` on any command to skip Hopsworks.
 
-## Phase 3: agents and automation
+## Phase 3: agents (LangGraph + Groq)
 ```bash
 uv sync --extra ml --extra agents --group dev
-uv run python -m src.agents.run_agents --mode hourly --dry-run   # runs everything, writes nothing
-uv run python -m src.agents.run_agents --mode hourly             # Forecast -> Alert -> Drift (+ Report on a new alert)
-uv run python -m src.agents.run_agents --mode daily              # same, and always writes the weather report
-uv run pytest
+uv run python -m src.agents.run_agents --mode hourly
 ```
-A LangGraph `StateGraph` with one shared state runs four agents in order:
-**Forecast** (loads each metric's champion from the Model Registry, falls back to 24h persistence,
-writes `forecast_ledger`) -> **Alert** (deterministic hazard rules in `src/agents/rules.py`; Groq
-only phrases the advisory for the public, sensitive groups and outdoor workers) -> **Drift** (data
-drift with PSI/KS, model drift from the rolling error in the ledger, sets `retrain_triggered`) ->
-**Weather Report** (daily, and immediately when a new alert fires).
+Hazards come from deterministic rules for all metric groups. Groq (`openai/gpt-oss-120b` drafts,
+`openai/gpt-oss-20b` judges) only phrases the advisory. Every number and weekday in the text is checked
+against the forecast; any invented number caps the quality score at 60 and the template is published.
+Drift uses PSI and KS (data) and rolling error against validation RMSE (model); retraining is triggered
+only by model drift or severe data drift in at least five metrics.
 
-Safety never depends on the LLM: hazards come from fixed thresholds, and if Groq fails (timeout,
-rate limit, 5xx, empty or malformed reply, missing key) the hard-coded plain-text templates are
-published. Every Groq attempt is stored in `agent_call_log` (prompt, response, latency, status,
-error). Every alert is audited by an LLM-as-a-Judge: numbers must match the forecast or the rule
-thresholds (checked in code), all hazards and all three audiences must be covered, and a small
-model scores clarity. The result is stored as `alert_quality_score` (0-100). An alert that fails the
-audit is replaced by the template.
-
-| Step | Setting |
-|---|---|
-| Drafting model | `openai/gpt-oss-120b` (`GROQ_DRAFT_MODEL`) |
-| Judge model | `openai/gpt-oss-20b` (`GROQ_JUDGE_MODEL`) |
-| Retries | 3 attempts per call (timeouts, 429, 5xx, connection errors) |
-| Data drift | PSI >= 0.25 or KS p < 0.01 with D >= 0.30; 14-day window vs the 28 days before it |
-| Retrain trigger | any model drift (rolling RMSE > 1.5 x validation RMSE) or PSI >= 1.0 in 5+ metrics |
-
-`dry_run=True` runs every agent and every LLM call but writes nothing (no ledger, call log, drift
-log or output files); the dashboard's what-if simulator uses it. Latest outputs for the dashboard
-are in `data/agent_outputs.json`, and alert/report history in `data/agent_history.jsonl`.
-
-### GitHub Actions
-- `hourly_pipeline.yml` (`0 * * * *`): ingest, run agents, commit `data/` and `models/` to `main`
-  (`git pull --rebase`, retried push). Every 6th hour the local backlog is synced to Hopsworks.
-  If the Drift Agent sets `retrain_triggered`, it starts `training_pipeline.yml`.
-- `training_pipeline.yml` (`0 0 * * *`): train, benchmark and register models, SHAP/LIME,
-  daily report, commit.
-
-Repository secrets: `HOPSWORKS_API_KEY`, `HOPSWORKS_PROJECT_NAME`, `HOPSWORKS_HOST`,
-`OPENWEATHER_API_KEY`, `AQICN_API_KEY`, `GROQ_API_KEY`.
+## Phase 4: dashboard, deployment and report
+`src/dashboard/` holds the Streamlit app, data layer, what-if simulator (runs the real graph with
+`dry_run=True`, nothing is written to production logs) and the Q&A helper. `scripts/final_stats.py` prints
+the final live statistics from `data/` for the report.
