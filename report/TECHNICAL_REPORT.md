@@ -6,7 +6,7 @@ Repository: https://github.com/laiban523/agentweather-forecast-ops
 Live dashboard: [LIVE_DASHBOARD_URL]
 
 All figures below come from the committed artifacts in `data/`, `models/` and `report/`.
-Numbers that keep changing while the hourly workflow runs are marked `[UPDATE_ON_JAN_9: ...]` and are
+Numbers that keep changing while the hourly workflow runs are marked with `[PLACEHOLDER_NAME]` tags and are
 filled in once, after the workflows are disabled, using `python scripts/final_stats.py`.
 
 ---
@@ -69,7 +69,7 @@ credit of its eight metrics:
 On the backfill the mean and the minimum score are both **100**, because Open-Meteo returned every value.
 The score is logged per hour, plotted on the dashboard, and the live window is monitored separately so a
 degrading source shows up immediately. Live window so far: mean quality 100, 0 hours below 100.
-`[UPDATE_ON_JAN_9: live mean data quality and number of hours below 100, from final_stats.py]`
+`[LIVE_MEAN_DATA_QUALITY_AND_HOURS_BELOW_100]`
 
 ---
 
@@ -184,7 +184,7 @@ hours between the first and second training runs (`train_end` moved from 07:00 t
 better model. This is an honest limitation of a champion-challenger rule that compares models on a window that
 moves with the data. A fixed promotion margin of 1e-6 RMSE guards against floating-point ties only.
 
-`[UPDATE_ON_JAN_9: final promotion summary, which metrics reached v3 or higher, and the final champion table]`
+`[FINAL_PROMOTION_SUMMARY_AND_CHAMPION_TABLE]`
 
 ---
 
@@ -258,13 +258,13 @@ invented number caps the score at 60 and the draft is replaced by the template.*
 
 Multi-day live statistics:
 
-* Total live hourly forecast runs: `[UPDATE_ON_JAN_9: hourly_forecast_runs]`
-* Total alerts fired: `[UPDATE_ON_JAN_9: alerts_fired, split Groq vs template]`
-* Average `alert_quality_score`: `[UPDATE_ON_JAN_9: alert_quality_mean, min, n]`
-* Drift events: `[UPDATE_ON_JAN_9: drift_events, split data vs model, by metric]`
-* Retrains triggered by drift: `[UPDATE_ON_JAN_9: retrains_triggered]`
-* Groq call failure / template fallback rate: `[UPDATE_ON_JAN_9: llm_failure_rate_pct, llm_failed of llm_calls, mean and p95 latency]`
-* Live forecast skill against actuals (RMSE vs naive on matured forecasts): `[UPDATE_ON_JAN_9: live_skill table]`
+* Total live hourly forecast runs: `[TOTAL_HOURLY_RUNS]`
+* Total alerts fired: `[TOTAL_ALERTS_FIRED_GROQ_VS_TEMPLATE]`
+* Average `alert_quality_score`: `[ALERT_QUALITY_MEAN_MIN_N]`
+* Drift events: `[DRIFT_EVENTS_DATA_VS_MODEL_BY_METRIC]`
+* Retrains triggered by drift: `[RETRAINS_TRIGGERED_BY_DRIFT]`
+* Groq call failure / template fallback rate: `[GROQ_FAILURE_RATE_AND_LATENCY]`
+* Live forecast skill against actuals (RMSE vs naive on matured forecasts): `[LIVE_FORECAST_SKILL_TABLE]`
 
 ### 6.5 Drift detection
 
@@ -325,5 +325,4 @@ passes the same grounding check, otherwise a rule-based answer is shown).
 * Live forecast skill against actuals needs several days of matured forecasts before it is informative.
 * With more time: quantile forecasts for uncertainty bands, probabilistic rain models, and multi-year history.
 
-`[UPDATE_ON_JAN_9: one sentence summarising live behaviour over the run: uptime of hourly workflow, any
-source outages seen, any template fallbacks]`
+`[LIVE_RUN_SUMMARY_SENTENCE]`
