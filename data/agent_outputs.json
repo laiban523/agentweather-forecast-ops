@@ -1,25 +1,25 @@
 {
-  "updated_at": "2026-12-29T00:25:55.285008+00:00",
-  "mode": "hourly",
+  "updated_at": "2026-12-29T00:43:42.317653+00:00",
+  "mode": "daily",
   "issue_time": "2026-12-29T00:00:00+00:00",
   "target_time": "2026-12-30T00:00:00+00:00",
   "forecast": {
-    "aqi": 147.35372853641317,
-    "temperature_c": 5.907773648260781,
-    "precipitation_mm": 0.03855124694541592,
-    "rain_probability_pct": 5.6291751384890825,
+    "aqi": 145.0,
+    "temperature_c": 5.90777364826078,
+    "precipitation_mm": 0.03855123094367349,
+    "rain_probability_pct": 0.0,
     "humidity_pct": 84.11398057838447,
     "uv_index": 5.959989121478174e-06,
-    "wind_speed": 1.369293386481147,
-    "wind_direction": 349.5806193781464
+    "wind_speed": 1.76,
+    "wind_direction": 349.5806190589879
   },
   "models": {
     "aqi": {
-      "model": "deep_pytorch_mlp",
-      "version": 1,
-      "val_rmse": 22.67918047076146,
-      "source": "local",
-      "error": null
+      "model": "naive_persistence",
+      "version": null,
+      "val_rmse": null,
+      "source": "fallback",
+      "error": "UnpicklingError: Cannot use ``weights_only=True`` with a checkpoint that is not in the zipfile format, such as one saved before PyTorch 1.6 or with ``_use_new_zipfile_serialization=False``. If the file is from a trusted source, load it with"
     },
     "temperature_c": {
       "model": "classical_random_forest",
@@ -36,11 +36,11 @@
       "error": null
     },
     "rain_probability_pct": {
-      "model": "classical_random_forest",
-      "version": 2,
-      "val_rmse": 28.691799035478,
-      "source": "local",
-      "error": null
+      "model": "naive_persistence",
+      "version": null,
+      "val_rmse": null,
+      "source": "fallback",
+      "error": "KeyError: 68"
     },
     "humidity_pct": {
       "model": "classical_random_forest",
@@ -57,11 +57,11 @@
       "error": null
     },
     "wind_speed": {
-      "model": "classical_random_forest",
-      "version": 1,
-      "val_rmse": 0.7421336328038841,
-      "source": "local",
-      "error": null
+      "model": "naive_persistence",
+      "version": null,
+      "val_rmse": null,
+      "source": "fallback",
+      "error": "KeyError: 68"
     },
     "wind_direction": {
       "model": "deep_pytorch_mlp",
@@ -77,7 +77,7 @@
       "label": "Air quality",
       "metric": "aqi",
       "severity": "advisory",
-      "value": 147.35372853641317,
+      "value": 145.0,
       "threshold": 101.0,
       "unit": "AQI",
       "direction": "above",
@@ -169,13 +169,13 @@
     },
     "model_drift": {},
     "skipped": {
-      "model_drift:aqi": "only 0/24 matured forecasts",
+      "model_drift:aqi": "no champion validation RMSE (naive baseline serving)",
       "model_drift:temperature_c": "only 0/24 matured forecasts",
       "model_drift:precipitation_mm": "only 0/24 matured forecasts",
-      "model_drift:rain_probability_pct": "only 0/24 matured forecasts",
+      "model_drift:rain_probability_pct": "no champion validation RMSE (naive baseline serving)",
       "model_drift:humidity_pct": "only 0/24 matured forecasts",
       "model_drift:uv_index": "only 0/24 matured forecasts",
-      "model_drift:wind_speed": "only 0/24 matured forecasts",
+      "model_drift:wind_speed": "no champion validation RMSE (naive baseline serving)",
       "model_drift:wind_direction": "only 0/24 matured forecasts"
     },
     "drifted_data_metrics": [
@@ -196,7 +196,7 @@
   "retrain_triggered": false,
   "errors": [],
   "llm": {
-    "calls": 0,
+    "calls": 1,
     "failed": 0,
     "failures": []
   },
@@ -230,11 +230,11 @@
     "quality_score": 96.7
   },
   "report": {
-    "text": "Islamabad sees mild temperatures with moderate air\u2011quality concerns on Friday\n\nThe temperature will be 13.1 \u00b0C with a heat index of 13.1 \u00b0C. Humidity is expected at 57\u202f% and light winds from the west at 1.9\u202fm/s. UV index will be 3.0.\n\nPrecipitation is minimal at 0.05\u202fmm/h and the chance of rain is 19\u202f%. The air\u2011quality index stands at 143\u202fAQI, triggering an advisory. Residents should limit prolonged outdoor activities, especially for sensitive groups.\n\nOverall conditions are cool and dry, with a gentle west wind and low rain risk.",
+    "text": "Isl\u200bamabad Wednesday Weather Update  \n\nTemperatures will hover at 5.9 \u00b0C with a heat index of 5.9 \u00b0C. Humidity remains high at 84\u202f% while light drizzle of 0.04 mm/h is possible, though rain probability stays at 0\u202f%.  \n\nWinds will be light from the north at 1.8\u202fm/s, and the UV index is 0.0.  \n\nAir quality advisory: with an AQI of 145 AQI, stay indoors and limit strenuous outdoor activity.",
     "source": "llm",
     "reason": "",
-    "generated_at": "2026-12-28T09:56:23.888345+00:00",
+    "generated_at": "2026-12-29T00:43:42.317653+00:00",
     "trigger": "daily",
-    "target_time": "2026-12-29T09:00:00+00:00"
+    "target_time": "2026-12-30T00:00:00+00:00"
   }
 }
