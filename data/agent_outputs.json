@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T16:25:49.357495+00:00",
+  "updated_at": "2026-12-29T16:40:16.679775+00:00",
   "mode": "hourly",
   "issue_time": "2026-12-29T16:00:00+00:00",
   "target_time": "2026-12-30T16:00:00+00:00",
@@ -8,7 +8,7 @@
     "temperature_c": 6.7,
     "precipitation_mm": 0.045679507143692163,
     "rain_probability_pct": 0.0,
-    "humidity_pct": 75.32290081207621,
+    "humidity_pct": 75.32290081207624,
     "uv_index": 0.00010681214203983175,
     "wind_speed": 2.01,
     "wind_direction": 350.7964134658219
@@ -196,7 +196,7 @@
   "retrain_triggered": false,
   "errors": [],
   "llm": {
-    "calls": 3,
+    "calls": 0,
     "failed": 0,
     "failures": []
   },
