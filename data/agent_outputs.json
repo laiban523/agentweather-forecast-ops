@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-30T12:25:57.552117+00:00",
+  "updated_at": "2026-12-30T13:25:57.928042+00:00",
   "mode": "hourly",
-  "issue_time": "2026-12-30T12:00:00+00:00",
-  "target_time": "2026-12-31T12:00:00+00:00",
+  "issue_time": "2026-12-30T13:00:00+00:00",
+  "target_time": "2026-12-31T13:00:00+00:00",
   "forecast": {
-    "aqi": 149.0,
-    "temperature_c": 10.0,
-    "precipitation_mm": 0.07970817453494289,
+    "aqi": 148.0,
+    "temperature_c": 8.2,
+    "precipitation_mm": 0.0823893344872111,
     "rain_probability_pct": 0.0,
-    "humidity_pct": 51.0,
-    "uv_index": 0.35799808271968453,
-    "wind_speed": 2.73,
-    "wind_direction": 356.25695084506776
+    "humidity_pct": 59.0,
+    "uv_index": 0.000587591993067172,
+    "wind_speed": 3.05,
+    "wind_direction": 1.2068788686667062
   },
   "models": {
     "aqi": {
@@ -77,7 +77,7 @@
       "label": "Air quality",
       "metric": "aqi",
       "severity": "advisory",
-      "value": 149.0,
+      "value": 148.0,
       "threshold": 101.0,
       "unit": "AQI",
       "direction": "above",
@@ -88,7 +88,7 @@
     "data_drift": {
       "aqi": {
         "column": "aqi",
-        "psi": 2.012102414700192,
+        "psi": 2.0065706361712223,
         "ks_statistic": 0.26041666666666674,
         "ks_p_value": 8.644090934335593e-14,
         "drift_psi": true,
@@ -98,9 +98,9 @@
       },
       "temperature_c": {
         "column": "temperature_c",
-        "psi": 1.242013287138427,
-        "ks_statistic": 0.34970238095238093,
-        "ks_p_value": 9.344105317611379e-25,
+        "psi": 1.225009042661044,
+        "ks_statistic": 0.3482142857142857,
+        "ks_p_value": 1.5195698514422447e-24,
         "drift_psi": true,
         "drift_ks": true,
         "drifted": true,
@@ -119,8 +119,8 @@
       "rain_probability_pct": {
         "column": "rain_probability_pct",
         "psi": 0.1979874325231124,
-        "ks_statistic": 0.28422619047619047,
-        "ks_p_value": 2.2196998392625836e-16,
+        "ks_statistic": 0.27976190476190477,
+        "ks_p_value": 7.082857679645626e-16,
         "drift_psi": false,
         "drift_ks": false,
         "drifted": false,
@@ -128,7 +128,7 @@
       },
       "humidity_pct": {
         "column": "humidity_pct",
-        "psi": 0.31039543841394296,
+        "psi": 0.3107352688975842,
         "ks_statistic": 0.23363095238095238,
         "ks_p_value": 3.696384334699975e-11,
         "drift_psi": true,
@@ -148,9 +148,9 @@
       },
       "wind_speed": {
         "column": "wind_speed",
-        "psi": 0.5949149153044184,
-        "ks_statistic": 0.28125,
-        "ks_p_value": 4.821419852184768e-16,
+        "psi": 0.6070259034988789,
+        "ks_statistic": 0.28571428571428575,
+        "ks_p_value": 1.5012234184260092e-16,
         "drift_psi": true,
         "drift_ks": false,
         "drifted": true,
@@ -158,7 +158,7 @@
       },
       "wind_direction": {
         "column": "wind_dir_cos",
-        "psi": 0.19601990644592138,
+        "psi": 0.2023495272727258,
         "ks_statistic": 0.1696428571428571,
         "ks_p_value": 4.6061996081686946e-06,
         "drift_psi": false,
@@ -171,12 +171,12 @@
     "skipped": {
       "model_drift:aqi": "no champion validation RMSE (naive baseline serving)",
       "model_drift:temperature_c": "no champion validation RMSE (naive baseline serving)",
-      "model_drift:precipitation_mm": "only 21/24 matured forecasts",
+      "model_drift:precipitation_mm": "only 22/24 matured forecasts",
       "model_drift:rain_probability_pct": "no champion validation RMSE (naive baseline serving)",
       "model_drift:humidity_pct": "no champion validation RMSE (naive baseline serving)",
-      "model_drift:uv_index": "only 21/24 matured forecasts",
+      "model_drift:uv_index": "only 22/24 matured forecasts",
       "model_drift:wind_speed": "no champion validation RMSE (naive baseline serving)",
-      "model_drift:wind_direction": "only 21/24 matured forecasts"
+      "model_drift:wind_direction": "only 22/24 matured forecasts"
     },
     "drifted_data_metrics": [
       "aqi",
