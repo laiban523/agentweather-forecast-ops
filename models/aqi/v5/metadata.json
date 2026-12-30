@@ -1,0 +1,18 @@
+{
+  "metric": "aqi",
+  "model_family": "deep_pytorch_mlp",
+  "val_rmse": 22.76927014800292,
+  "val_mae": 18.450184097374887,
+  "val_r2": 0.09875530257515253,
+  "train_start": "2025-12-29T06:00:00+00:00",
+  "train_end": "2026-11-30T06:00:00+00:00",
+  "is_champion": false,
+  "version": 5,
+  "registered_at": "2026-12-30T07:13:33.174017+00:00",
+  "artifact_file": "aqi__deep_pytorch_mlp.pt",
+  "val_start": "2026-12-01T07:00:00+00:00",
+  "val_end": "2026-12-29T06:00:00+00:00",
+  "naive_rmse": 27.418711025241766,
+  "gap_hours": 24,
+  "features": 85
+}

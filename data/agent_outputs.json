@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T06:25:50.801209+00:00",
-  "mode": "hourly",
+  "updated_at": "2026-12-30T07:15:26.362603+00:00",
+  "mode": "daily",
   "issue_time": "2026-12-30T06:00:00+00:00",
   "target_time": "2026-12-31T06:00:00+00:00",
   "forecast": {
@@ -196,7 +196,7 @@
   "retrain_triggered": false,
   "errors": [],
   "llm": {
-    "calls": 0,
+    "calls": 1,
     "failed": 0,
     "failures": []
   },
@@ -229,11 +229,11 @@
     "quality_score": 96.7
   },
   "report": {
-    "text": "Isl\u200bamabad Thursday Weather Update  \n\nTemperatures will hover at 5.2 \u00b0C with a heat index of 5.2 \u00b0C. Humidity is expected to be 61\u202f% and light drizzle may occur at 0.05\u202fmm/h, though rain probability remains 0\u202f%.  \n\nWind will be light from the north at 3.2\u202fm/s, and the UV index will stay at 0.0.  \n\nAir\u2011quality warning in force: aqi 152 AQI is at or above the 151 threshold; limit outdoor exertion and keep windows closed.",
+    "text": "Isl\u200bamabad Thursday Weather Update\n\nTemperatures will hover at 12.5 \u00b0C with a heat index of 12.5 \u00b0C. Humidity will be 36\u202f% and wind from the west at 287\u00b0 blowing at 3.2\u202fm/s. UV index is expected to be 2.4.\n\nPrecipitation will be light at 0.08\u202fmm/h and rain probability is 0\u202f%. The air quality index stands at 151\u202fAQI, triggering an air\u2011quality warning. Residents are advised to limit outdoor activities and reduce exposure to polluted air.\n\nOverall, conditions are cool, dry and breezy with modest UV and a low chance of rain.",
     "source": "llm",
     "reason": "",
-    "generated_at": "2026-12-30T00:43:48.516981+00:00",
+    "generated_at": "2026-12-30T07:15:26.362603+00:00",
     "trigger": "daily",
-    "target_time": "2026-12-31T00:00:00+00:00"
+    "target_time": "2026-12-31T06:00:00+00:00"
   }
 }
