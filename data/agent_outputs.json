@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-30T00:26:00.372677+00:00",
-  "mode": "hourly",
+  "updated_at": "2026-12-30T00:43:48.516981+00:00",
+  "mode": "daily",
   "issue_time": "2026-12-30T00:00:00+00:00",
   "target_time": "2026-12-31T00:00:00+00:00",
   "forecast": {
@@ -8,7 +8,7 @@
     "temperature_c": 5.2,
     "precipitation_mm": 0.05014823774503572,
     "rain_probability_pct": 0.0,
-    "humidity_pct": 70.80887683253512,
+    "humidity_pct": 61.0,
     "uv_index": 0.00047212749984663275,
     "wind_speed": 3.16,
     "wind_direction": 348.0070916462941
@@ -43,11 +43,11 @@
       "error": "KeyError: 68"
     },
     "humidity_pct": {
-      "model": "classical_random_forest",
-      "version": 2,
-      "val_rmse": 10.650325550923847,
-      "source": "local",
-      "error": null
+      "model": "naive_persistence",
+      "version": null,
+      "val_rmse": null,
+      "source": "fallback",
+      "error": "KeyError: 68"
     },
     "uv_index": {
       "model": "classical_random_forest",
@@ -173,7 +173,7 @@
       "model_drift:temperature_c": "no champion validation RMSE (naive baseline serving)",
       "model_drift:precipitation_mm": "only 9/24 matured forecasts",
       "model_drift:rain_probability_pct": "no champion validation RMSE (naive baseline serving)",
-      "model_drift:humidity_pct": "only 9/24 matured forecasts",
+      "model_drift:humidity_pct": "no champion validation RMSE (naive baseline serving)",
       "model_drift:uv_index": "only 9/24 matured forecasts",
       "model_drift:wind_speed": "no champion validation RMSE (naive baseline serving)",
       "model_drift:wind_direction": "only 9/24 matured forecasts"
@@ -196,7 +196,7 @@
   "retrain_triggered": false,
   "errors": [],
   "llm": {
-    "calls": 0,
+    "calls": 1,
     "failed": 0,
     "failures": []
   },
@@ -229,11 +229,11 @@
     "quality_score": 96.7
   },
   "report": {
-    "text": "Isl\u0101m\u0101b\u0101d Wednesday Evening Weather Update  \n\nTemperatures will be 6.7\u202f\u00b0C with a heat index of 6.7\u202f\u00b0C and humidity at 75\u202f%. Light drizzle may occur at 0.05\u202fmm/h, though rain probability is 0\u202f%.  \n\nWind will be light from the north at 2.0\u202fm/s, and UV index remains at 0.0.  \n\nAir\u2011quality warning in force: the AQI of 151\u202fAQI meets the warning threshold; limit outdoor exertion and keep windows closed.",
+    "text": "Isl\u200bamabad Thursday Weather Update  \n\nTemperatures will hover at 5.2 \u00b0C with a heat index of 5.2 \u00b0C. Humidity is expected to be 61\u202f% and light drizzle may occur at 0.05\u202fmm/h, though rain probability remains 0\u202f%.  \n\nWind will be light from the north at 3.2\u202fm/s, and the UV index will stay at 0.0.  \n\nAir\u2011quality warning in force: aqi 152 AQI is at or above the 151 threshold; limit outdoor exertion and keep windows closed.",
     "source": "llm",
     "reason": "",
-    "generated_at": "2026-12-29T16:25:49.357495+00:00",
-    "trigger": "new_alert",
-    "target_time": "2026-12-30T16:00:00+00:00"
+    "generated_at": "2026-12-30T00:43:48.516981+00:00",
+    "trigger": "daily",
+    "target_time": "2026-12-31T00:00:00+00:00"
   }
 }
