@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-31T16:26:01.709729+00:00",
+  "updated_at": "2026-12-31T16:35:26.071547+00:00",
   "mode": "hourly",
   "issue_time": "2026-12-31T16:00:00+00:00",
   "target_time": "2027-01-01T16:00:00+00:00",
   "forecast": {
     "aqi": 139.85628233198375,
     "temperature_c": 8.9,
-    "precipitation_mm": 0.10838151303291041,
+    "precipitation_mm": 0.108381507032257,
     "rain_probability_pct": 0.0,
     "humidity_pct": 65.0,
     "uv_index": 0.00020671184849123964,
     "wind_speed": 2.23,
-    "wind_direction": 1.3229602655526946
+    "wind_direction": 1.3229633190449022
   },
   "models": {
     "aqi": {
