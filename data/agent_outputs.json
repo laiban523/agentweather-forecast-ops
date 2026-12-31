@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-31T00:26:08.136299+00:00",
-  "mode": "hourly",
+  "updated_at": "2026-12-31T00:42:25.266545+00:00",
+  "mode": "daily",
   "issue_time": "2026-12-31T00:00:00+00:00",
   "target_time": "2027-01-01T00:00:00+00:00",
   "forecast": {
     "aqi": 139.0,
     "temperature_c": 6.5,
-    "precipitation_mm": 0.10374054067611321,
+    "precipitation_mm": 0.10374055867807346,
     "rain_probability_pct": 0.0,
     "humidity_pct": 59.0,
     "uv_index": 0.00032984443485912016,
     "wind_speed": 2.72,
-    "wind_direction": 356.7042847371802
+    "wind_direction": 356.70428544457565
   },
   "models": {
     "aqi": {
@@ -215,7 +215,7 @@
   "retrain_triggered": false,
   "errors": [],
   "llm": {
-    "calls": 0,
+    "calls": 1,
     "failed": 0,
     "failures": []
   },
@@ -248,11 +248,11 @@
     "quality_score": 97.0
   },
   "report": {
-    "text": "Isl\u0101m\u0101b\u0101d Thursday Weather Outlook\n\nTemperatures will be 14.4\u202f\u00b0C with a heat index of 14.4\u202f\u00b0C and humidity at 34\u202f%. Light rain is possible at 0.07\u202fmm/h, though the rain probability remains 0\u202f%. UV index is 3.0 and winds will blow from the west at 278\u00b0 at 3.5\u202fm/s.\n\nAir quality is measured at 150\u202fAQI, triggering an air\u2011quality advisory. Residents should limit prolonged outdoor activities, especially for sensitive groups.\n\nOverall conditions are mild with minimal precipitation and moderate wind.",
+    "text": "Isl\u0101m\u0101b\u0101d Friday Weather Outlook\n\nTemperatures will hover around 6.5 \u00b0C with a heat index of 6.5 \u00b0C. Humidity is expected at 59\u202f% and light winds from the north at 2.7\u202fm/s. Light drizzle may occur at 0.10\u202fmm/h, though rain probability remains 0\u202f%.\n\nThe UV index will be 0.0 and wind direction is 357\u00b0 (north). Air quality is poor with an AQI of 139\u202fAQI, triggering an advisory.\n\nStay indoors and limit strenuous outdoor activity due to the air\u2011quality advisory.",
     "source": "llm",
     "reason": "",
-    "generated_at": "2026-12-30T08:25:54.142971+00:00",
-    "trigger": "new_alert",
-    "target_time": "2026-12-31T08:00:00+00:00"
+    "generated_at": "2026-12-31T00:42:25.266545+00:00",
+    "trigger": "daily",
+    "target_time": "2027-01-01T00:00:00+00:00"
   }
 }

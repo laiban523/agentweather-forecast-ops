@@ -1,0 +1,18 @@
+{
+  "metric": "rain_probability_pct",
+  "model_family": "classical_random_forest",
+  "val_rmse": 28.859511634852264,
+  "val_mae": 20.16598782271463,
+  "val_r2": 0.006479940693874475,
+  "train_start": "2025-12-29T06:00:00+00:00",
+  "train_end": "2026-12-01T00:00:00+00:00",
+  "is_champion": false,
+  "version": 7,
+  "registered_at": "2026-12-31T00:41:28.034964+00:00",
+  "artifact_file": "rain_probability_pct__classical_random_forest.joblib",
+  "val_start": "2026-12-02T01:00:00+00:00",
+  "val_end": "2026-12-30T00:00:00+00:00",
+  "naive_rmse": 35.1960495618742,
+  "gap_hours": 24,
+  "features": 85
+}
