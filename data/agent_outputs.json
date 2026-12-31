@@ -1,17 +1,17 @@
 {
-  "updated_at": "2026-12-31T01:11:10.165237+00:00",
+  "updated_at": "2026-12-31T01:25:49.832346+00:00",
   "mode": "hourly",
   "issue_time": "2026-12-31T01:00:00+00:00",
   "target_time": "2027-01-01T01:00:00+00:00",
   "forecast": {
     "aqi": 140.0,
     "temperature_c": 6.0,
-    "precipitation_mm": 0.10326815298768374,
+    "precipitation_mm": 0.09820135226231462,
     "rain_probability_pct": 0.0,
-    "humidity_pct": 59.0,
-    "uv_index": 0.0003306798849036656,
-    "wind_speed": 2.47,
-    "wind_direction": 355.1839650259377
+    "humidity_pct": 61.0,
+    "uv_index": 0.00033476485222392704,
+    "wind_speed": 2.55,
+    "wind_direction": 354.3113441995461
   },
   "models": {
     "aqi": {
@@ -128,7 +128,7 @@
       },
       "humidity_pct": {
         "column": "humidity_pct",
-        "psi": 0.268893858327086,
+        "psi": 0.2630075342985039,
         "ks_statistic": 0.2008928571428571,
         "ks_p_value": 2.4121884032471295e-08,
         "drift_psi": true,
@@ -158,7 +158,7 @@
       },
       "wind_direction": {
         "column": "wind_dir_cos",
-        "psi": 0.26396745243226627,
+        "psi": 0.262090362013537,
         "ks_statistic": 0.1964285714285714,
         "ks_p_value": 5.399996326687931e-08,
         "drift_psi": true,
@@ -183,7 +183,7 @@
         "drifted": false
       },
       "wind_direction": {
-        "rolling_rmse": 36.87326036772052,
+        "rolling_rmse": 37.35032334503779,
         "validation_rmse": 60.69850826402916,
         "threshold": 91.04776239604374,
         "matured_forecasts": 34,
