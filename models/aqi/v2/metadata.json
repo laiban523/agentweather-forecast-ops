@@ -6,7 +6,7 @@
   "val_r2": 0.1407850770512552,
   "train_start": "2025-12-29T06:00:00+00:00",
   "train_end": "2026-11-29T00:00:00+00:00",
-  "is_champion": true,
+  "is_champion": false,
   "version": 2,
   "registered_at": "2026-12-29T00:41:30.217569+00:00",
   "artifact_file": "aqi__classical_random_forest.joblib",

@@ -1,25 +1,25 @@
 {
-  "updated_at": "2026-12-31T06:25:53.879673+00:00",
-  "mode": "hourly",
+  "updated_at": "2026-12-31T07:19:57.895489+00:00",
+  "mode": "daily",
   "issue_time": "2026-12-31T06:00:00+00:00",
   "target_time": "2027-01-01T06:00:00+00:00",
   "forecast": {
-    "aqi": 145.0,
+    "aqi": 132.95377311861722,
     "temperature_c": 14.0,
-    "precipitation_mm": 0.13644195429232367,
+    "precipitation_mm": 0.13644195829275926,
     "rain_probability_pct": 0.0,
     "humidity_pct": 42.0,
     "uv_index": 2.261049147769057,
     "wind_speed": 1.57,
-    "wind_direction": 276.4747660335823
+    "wind_direction": 274.02369660669865
   },
   "models": {
     "aqi": {
-      "model": "naive_persistence",
-      "version": null,
-      "val_rmse": null,
-      "source": "fallback",
-      "error": "UnpicklingError: Cannot use ``weights_only=True`` with a checkpoint that is not in the zipfile format, such as one saved before PyTorch 1.6 or with ``_use_new_zipfile_serialization=False``. If the file is from a trusted source, load it with"
+      "model": "classical_random_forest",
+      "version": 7,
+      "val_rmse": 22.581800984331526,
+      "source": "local",
+      "error": null
     },
     "temperature_c": {
       "model": "naive_persistence",
@@ -65,8 +65,8 @@
     },
     "wind_direction": {
       "model": "deep_pytorch_mlp",
-      "version": 2,
-      "val_rmse": 60.69850826402916,
+      "version": 3,
+      "val_rmse": 57.97788522461599,
       "source": "local",
       "error": null
     }
@@ -77,7 +77,7 @@
       "label": "Air quality",
       "metric": "aqi",
       "severity": "advisory",
-      "value": 145.0,
+      "value": 132.95377311861722,
       "threshold": 101.0,
       "unit": "AQI",
       "direction": "above",
@@ -168,6 +168,13 @@
       }
     },
     "model_drift": {
+      "aqi": {
+        "rolling_rmse": 10.744451770005455,
+        "validation_rmse": 22.581800984331526,
+        "threshold": 33.87270147649729,
+        "matured_forecasts": 39,
+        "drifted": false
+      },
       "precipitation_mm": {
         "rolling_rmse": 0.049001595043964355,
         "validation_rmse": 0.4843823234832253,
@@ -184,14 +191,13 @@
       },
       "wind_direction": {
         "rolling_rmse": 36.042282900285635,
-        "validation_rmse": 60.69850826402916,
-        "threshold": 91.04776239604374,
+        "validation_rmse": 57.97788522461599,
+        "threshold": 86.96682783692398,
         "matured_forecasts": 39,
         "drifted": false
       }
     },
     "skipped": {
-      "model_drift:aqi": "no champion validation RMSE (naive baseline serving)",
       "model_drift:temperature_c": "no champion validation RMSE (naive baseline serving)",
       "model_drift:rain_probability_pct": "no champion validation RMSE (naive baseline serving)",
       "model_drift:humidity_pct": "no champion validation RMSE (naive baseline serving)",
@@ -215,7 +221,7 @@
   "retrain_triggered": false,
   "errors": [],
   "llm": {
-    "calls": 0,
+    "calls": 1,
     "failed": 0,
     "failures": []
   },
@@ -248,11 +254,11 @@
     "quality_score": 97.0
   },
   "report": {
-    "text": "Isl\u0101m\u0101b\u0101d Friday Weather Outlook\n\nTemperatures will hover around 6.5 \u00b0C with a heat index of 6.5 \u00b0C. Humidity is expected at 59\u202f% and light winds from the north at 2.7\u202fm/s. Light drizzle may occur at 0.10\u202fmm/h, though rain probability remains 0\u202f%.\n\nThe UV index will be 0.0 and wind direction is 357\u00b0 (north). Air quality is poor with an AQI of 139\u202fAQI, triggering an advisory.\n\nStay indoors and limit strenuous outdoor activity due to the air\u2011quality advisory.",
+    "text": "Friday Weather Outlook for Islamabad\n\nTemperatures will be 14.0 \u00b0C with a heat index of 14.0 \u00b0C and humidity at 42 %. Light winds from the west at 1.6 m/s will accompany a minimal drizzle of 0.14 mm/h, though rain probability remains 0 %. UV index is modest at 2.3.\n\nAir quality is poor with an AQI of 133 AQI, triggering an air\u2011quality advisory. Residents are advised to limit outdoor exertion and keep windows closed where possible.\n\nOverall conditions are cool and dry with only a trace of precipitation expected.",
     "source": "llm",
     "reason": "",
-    "generated_at": "2026-12-31T00:42:25.266545+00:00",
+    "generated_at": "2026-12-31T07:19:57.895489+00:00",
     "trigger": "daily",
-    "target_time": "2027-01-01T00:00:00+00:00"
+    "target_time": "2027-01-01T06:00:00+00:00"
   }
 }

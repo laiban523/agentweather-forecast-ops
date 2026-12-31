@@ -1,0 +1,18 @@
+{
+  "metric": "aqi",
+  "model_family": "classical_random_forest",
+  "val_rmse": 22.581800984331526,
+  "val_mae": 17.77437367598367,
+  "val_r2": -0.00801733884941469,
+  "train_start": "2025-12-29T06:00:00+00:00",
+  "train_end": "2026-12-01T06:00:00+00:00",
+  "is_champion": true,
+  "version": 7,
+  "registered_at": "2026-12-31T07:17:48.945067+00:00",
+  "artifact_file": "aqi__classical_random_forest.joblib",
+  "val_start": "2026-12-02T07:00:00+00:00",
+  "val_end": "2026-12-30T06:00:00+00:00",
+  "naive_rmse": 27.376888932438025,
+  "gap_hours": 24,
+  "features": 85
+}
