@@ -1,17 +1,17 @@
 {
-  "updated_at": "2027-01-01T02:25:50.212420+00:00",
+  "updated_at": "2027-01-01T03:26:03.610966+00:00",
   "mode": "hourly",
-  "issue_time": "2027-01-01T02:00:00+00:00",
-  "target_time": "2027-01-02T02:00:00+00:00",
+  "issue_time": "2027-01-01T03:00:00+00:00",
+  "target_time": "2027-01-02T03:00:00+00:00",
   "forecast": {
-    "aqi": 145.6433426826522,
-    "temperature_c": 7.2,
-    "precipitation_mm": 0.11114537299040567,
+    "aqi": 143.6135527422137,
+    "temperature_c": 8.0,
+    "precipitation_mm": 0.11084165691867641,
     "rain_probability_pct": 0.0,
-    "humidity_pct": 66.0,
-    "uv_index": 0.0010187170902622995,
-    "wind_speed": 1.3,
-    "wind_direction": 343.9967341789569
+    "humidity_pct": 63.0,
+    "uv_index": 0.09212835069751844,
+    "wind_speed": 1.64,
+    "wind_direction": 340.5773187858602
   },
   "models": {
     "aqi": {
@@ -77,7 +77,7 @@
       "label": "Air quality",
       "metric": "aqi",
       "severity": "advisory",
-      "value": 145.6433426826522,
+      "value": 143.6135527422137,
       "threshold": 101.0,
       "unit": "AQI",
       "direction": "above",
@@ -88,7 +88,7 @@
     "data_drift": {
       "aqi": {
         "column": "aqi",
-        "psi": 2.095145791135799,
+        "psi": 2.0862481130133146,
         "ks_statistic": 0.26041666666666674,
         "ks_p_value": 8.644090934335593e-14,
         "drift_psi": true,
@@ -98,13 +98,13 @@
       },
       "temperature_c": {
         "column": "temperature_c",
-        "psi": 1.0020203672398496,
-        "ks_statistic": 0.30059523809523814,
-        "ks_p_value": 2.6674162834275424e-18,
+        "psi": 0.9994127314508081,
+        "ks_statistic": 0.2991071428571429,
+        "ks_p_value": 4.030730667835732e-18,
         "drift_psi": true,
-        "drift_ks": true,
+        "drift_ks": false,
         "drifted": true,
-        "severe": true
+        "severe": false
       },
       "precipitation_mm": {
         "column": "precipitation_mm",
@@ -128,7 +128,7 @@
       },
       "humidity_pct": {
         "column": "humidity_pct",
-        "psi": 0.1602713051418702,
+        "psi": 0.16031992843145687,
         "ks_statistic": 0.15327380952380953,
         "ks_p_value": 5.031104933795108e-05,
         "drift_psi": false,
@@ -138,7 +138,7 @@
       },
       "uv_index": {
         "column": "uv_index",
-        "psi": 0.024827433433337515,
+        "psi": 0.024965679832928703,
         "ks_statistic": 0.049107142857142905,
         "ks_p_value": 0.6468171817396313,
         "drift_psi": false,
@@ -148,9 +148,9 @@
       },
       "wind_speed": {
         "column": "wind_speed",
-        "psi": 0.4560417055062179,
-        "ks_statistic": 0.28273809523809523,
-        "ks_p_value": 3.2749436080465043e-16,
+        "psi": 0.4497514952934869,
+        "ks_statistic": 0.28125,
+        "ks_p_value": 4.821419852184768e-16,
         "drift_psi": true,
         "drift_ks": false,
         "drifted": true,
@@ -158,9 +158,9 @@
       },
       "wind_direction": {
         "column": "wind_dir_cos",
-        "psi": 0.22568076753792618,
-        "ks_statistic": 0.17261904761904756,
-        "ks_p_value": 2.904300492361323e-06,
+        "psi": 0.22970513561048134,
+        "ks_statistic": 0.17559523809523814,
+        "ks_p_value": 1.8163001675230407e-06,
         "drift_psi": false,
         "drift_ks": false,
         "drifted": false,
@@ -169,31 +169,31 @@
     },
     "model_drift": {
       "aqi": {
-        "rolling_rmse": 9.583076988674554,
+        "rolling_rmse": 9.590174233454574,
         "validation_rmse": 21.53846036508789,
         "threshold": 32.307690547631836,
-        "matured_forecasts": 59,
+        "matured_forecasts": 60,
         "drifted": false
       },
       "precipitation_mm": {
-        "rolling_rmse": 0.06346943713879169,
+        "rolling_rmse": 0.06417849846213342,
         "validation_rmse": 0.4843823234832253,
         "threshold": 0.726573485224838,
-        "matured_forecasts": 59,
+        "matured_forecasts": 60,
         "drifted": false
       },
       "uv_index": {
-        "rolling_rmse": 0.18079459295215256,
+        "rolling_rmse": 0.1792870802096362,
         "validation_rmse": 0.4392163981589489,
         "threshold": 0.6588245972384233,
-        "matured_forecasts": 59,
+        "matured_forecasts": 60,
         "drifted": false
       },
       "wind_direction": {
-        "rolling_rmse": 39.0203872107516,
+        "rolling_rmse": 39.25420511436454,
         "validation_rmse": 57.031101362642886,
         "threshold": 85.54665204396433,
-        "matured_forecasts": 59,
+        "matured_forecasts": 60,
         "drifted": false
       }
     },
@@ -209,8 +209,7 @@
       "wind_speed"
     ],
     "severe_data_metrics": [
-      "aqi",
-      "temperature_c"
+      "aqi"
     ],
     "drifted_model_metrics": [],
     "retrain_triggered": false,
