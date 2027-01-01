@@ -1,0 +1,18 @@
+{
+  "metric": "wind_direction",
+  "model_family": "deep_pytorch_mlp",
+  "val_rmse": 57.031101362642886,
+  "val_mae": 39.43288241904563,
+  "val_r2": 0.019455863644849414,
+  "train_start": "2025-12-29T06:00:00+00:00",
+  "train_end": "2026-12-02T00:00:00+00:00",
+  "is_champion": true,
+  "version": 4,
+  "registered_at": "2027-01-01T00:43:00.953976+00:00",
+  "artifact_file": "wind_direction__deep_pytorch_mlp.pt",
+  "val_start": "2026-12-03T01:00:00+00:00",
+  "val_end": "2026-12-31T00:00:00+00:00",
+  "naive_rmse": 64.14769741255981,
+  "gap_hours": 24,
+  "features": 85
+}

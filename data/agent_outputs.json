@@ -1,23 +1,23 @@
 {
-  "updated_at": "2027-01-01T00:25:54.813819+00:00",
-  "mode": "hourly",
+  "updated_at": "2027-01-01T00:43:55.721148+00:00",
+  "mode": "daily",
   "issue_time": "2027-01-01T00:00:00+00:00",
   "target_time": "2027-01-02T00:00:00+00:00",
   "forecast": {
-    "aqi": 140.51484840949024,
+    "aqi": 144.2012257037934,
     "temperature_c": 7.8,
     "precipitation_mm": 0.14926702281767557,
     "rain_probability_pct": 0.0,
     "humidity_pct": 65.0,
     "uv_index": 4.677995698368335e-06,
     "wind_speed": 1.15,
-    "wind_direction": 354.6681564676888
+    "wind_direction": 347.37030612143076
   },
   "models": {
     "aqi": {
-      "model": "classical_random_forest",
-      "version": 7,
-      "val_rmse": 22.581800984331526,
+      "model": "deep_pytorch_mlp",
+      "version": 8,
+      "val_rmse": 21.53846036508789,
       "source": "local",
       "error": null
     },
@@ -65,8 +65,8 @@
     },
     "wind_direction": {
       "model": "deep_pytorch_mlp",
-      "version": 3,
-      "val_rmse": 57.97788522461599,
+      "version": 4,
+      "val_rmse": 57.031101362642886,
       "source": "local",
       "error": null
     }
@@ -77,7 +77,7 @@
       "label": "Air quality",
       "metric": "aqi",
       "severity": "advisory",
-      "value": 140.51484840949024,
+      "value": 144.2012257037934,
       "threshold": 101.0,
       "unit": "AQI",
       "direction": "above",
@@ -170,8 +170,8 @@
     "model_drift": {
       "aqi": {
         "rolling_rmse": 9.52953535223468,
-        "validation_rmse": 22.581800984331526,
-        "threshold": 33.87270147649729,
+        "validation_rmse": 21.53846036508789,
+        "threshold": 32.307690547631836,
         "matured_forecasts": 57,
         "drifted": false
       },
@@ -191,8 +191,8 @@
       },
       "wind_direction": {
         "rolling_rmse": 38.68777878267325,
-        "validation_rmse": 57.97788522461599,
-        "threshold": 86.96682783692398,
+        "validation_rmse": 57.031101362642886,
+        "threshold": 85.54665204396433,
         "matured_forecasts": 57,
         "drifted": false
       }
@@ -219,7 +219,7 @@
   "retrain_triggered": false,
   "errors": [],
   "llm": {
-    "calls": 0,
+    "calls": 1,
     "failed": 0,
     "failures": []
   },
@@ -252,11 +252,11 @@
     "quality_score": 97.0
   },
   "report": {
-    "text": "Friday Weather Outlook for Islamabad\n\nTemperatures will be 14.0 \u00b0C with a heat index of 14.0 \u00b0C and humidity at 42 %. Light winds from the west at 1.6 m/s will accompany a minimal drizzle of 0.14 mm/h, though rain probability remains 0 %. UV index is modest at 2.3.\n\nAir quality is poor with an AQI of 133 AQI, triggering an air\u2011quality advisory. Residents are advised to limit outdoor exertion and keep windows closed where possible.\n\nOverall conditions are cool and dry with only a trace of precipitation expected.",
+    "text": "Saturday Weather Outlook for Islamabad\n\nTemperatures will hover around 7.8 \u00b0C with a heat index of 7.8 \u00b0C. Humidity is expected at 65 % and light winds from the north at 1.1 m/s.\n\nPrecipitation will be minimal at 0.15 mm/h and the rain probability is 0 %. UV index remains at 0.0.\n\nAir quality advisory: with an AQI of 144 AQI, limit prolonged outdoor activity.",
     "source": "llm",
     "reason": "",
-    "generated_at": "2026-12-31T07:19:57.895489+00:00",
+    "generated_at": "2027-01-01T00:43:55.721148+00:00",
     "trigger": "daily",
-    "target_time": "2027-01-01T06:00:00+00:00"
+    "target_time": "2027-01-02T00:00:00+00:00"
   }
 }
