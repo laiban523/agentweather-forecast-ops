@@ -1,0 +1,18 @@
+{
+  "metric": "wind_speed",
+  "model_family": "classical_random_forest",
+  "val_rmse": 0.8051360066843698,
+  "val_mae": 0.6228520016616476,
+  "val_r2": 0.09823207114598342,
+  "train_start": "2025-12-29T06:00:00+00:00",
+  "train_end": "2026-12-02T07:00:00+00:00",
+  "is_champion": false,
+  "version": 9,
+  "registered_at": "2027-01-01T07:39:35.644660+00:00",
+  "artifact_file": "wind_speed__classical_random_forest.joblib",
+  "val_start": "2026-12-03T08:00:00+00:00",
+  "val_end": "2026-12-31T07:00:00+00:00",
+  "naive_rmse": 1.1138724813738352,
+  "gap_hours": 24,
+  "features": 85
+}

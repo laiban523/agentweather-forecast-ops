@@ -6,7 +6,7 @@
   "val_r2": 0.8410455521641438,
   "train_start": "2025-12-29T06:00:00+00:00",
   "train_end": "2026-11-28T09:00:00+00:00",
-  "is_champion": true,
+  "is_champion": false,
   "version": 2,
   "registered_at": "2026-12-28T09:55:07.825725+00:00",
   "artifact_file": "uv_index__classical_random_forest.joblib",
