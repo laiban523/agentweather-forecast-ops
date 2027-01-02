@@ -1,6 +1,6 @@
 {
-  "updated_at": "2027-01-02T06:25:48.059229+00:00",
-  "mode": "hourly",
+  "updated_at": "2027-01-02T07:05:48.971237+00:00",
+  "mode": "daily",
   "issue_time": "2027-01-02T06:00:00+00:00",
   "target_time": "2027-01-03T06:00:00+00:00",
   "forecast": {
@@ -11,7 +11,7 @@
     "humidity_pct": 53.0,
     "uv_index": 2.2659532698766074,
     "wind_speed": 0.99,
-    "wind_direction": 291.39934106111434
+    "wind_direction": 285.54486910783396
   },
   "models": {
     "aqi": {
@@ -65,8 +65,8 @@
     },
     "wind_direction": {
       "model": "deep_pytorch_mlp",
-      "version": 4,
-      "val_rmse": 57.031101362642886,
+      "version": 5,
+      "val_rmse": 54.06481211553762,
       "source": "local",
       "error": null
     }
@@ -169,38 +169,38 @@
     },
     "model_drift": {
       "aqi": {
-        "rolling_rmse": 10.10150585366428,
+        "rolling_rmse": 10.035788267626135,
         "validation_rmse": 21.53846036508789,
         "threshold": 32.307690547631836,
-        "matured_forecasts": 72,
+        "matured_forecasts": 71,
         "drifted": false
       },
       "precipitation_mm": {
-        "rolling_rmse": 0.09202470903986047,
+        "rolling_rmse": 0.09248595224576438,
         "validation_rmse": 0.4843823234832253,
         "threshold": 0.726573485224838,
-        "matured_forecasts": 72,
+        "matured_forecasts": 71,
         "drifted": false
       },
       "rain_probability_pct": {
-        "rolling_rmse": 1.481365736219265,
+        "rolling_rmse": 1.491761412785589,
         "validation_rmse": 28.5972591710536,
         "threshold": 42.895888756580405,
-        "matured_forecasts": 72,
+        "matured_forecasts": 71,
         "drifted": false
       },
       "uv_index": {
-        "rolling_rmse": 0.21461377876643373,
+        "rolling_rmse": 0.21524158791263984,
         "validation_rmse": 0.4200008703571107,
         "threshold": 0.630001305535666,
-        "matured_forecasts": 72,
+        "matured_forecasts": 71,
         "drifted": false
       },
       "wind_direction": {
-        "rolling_rmse": 43.76327083172661,
-        "validation_rmse": 57.031101362642886,
-        "threshold": 85.54665204396433,
-        "matured_forecasts": 72,
+        "rolling_rmse": 43.6808512730369,
+        "validation_rmse": 54.06481211553762,
+        "threshold": 81.09721817330643,
+        "matured_forecasts": 71,
         "drifted": false
       }
     },
@@ -225,7 +225,7 @@
   "retrain_triggered": false,
   "errors": [],
   "llm": {
-    "calls": 0,
+    "calls": 1,
     "failed": 0,
     "failures": []
   },
@@ -258,11 +258,11 @@
     "quality_score": 97.0
   },
   "report": {
-    "text": "Islamabad Sunday Weather Outlook\n\nTemperatures will hover at 10.9 \u00b0C with a heat index of 10.9 \u00b0C and humidity at 65 %. Light rain is possible, with precipitation measured at 0.12 mm/h and an 11 % chance of rain. Winds will be light from the north at 0.9 m/s, and the UV index will remain at 0.0.\n\nAir quality is a concern, with an AQI of 136 AQI triggering an advisory; stay indoors and limit strenuous outdoor activity.",
+    "text": "Isl\u200bamabad Sunday Weather Outlook\n\nTemperatures will hover around 13.2 \u00b0C with a heat index also at 13.2 \u00b0C. Light rain is possible, with precipitation measured at 0.06 mm/h and a rain probability of 13 %. Humidity will be 53 % and the UV index modest at 2.3.\n\nWinds will be light from the west at 1.0 m/s, blowing from 286\u00b0. The air\u2011quality index stands at 138 AQI, triggering an air\u2011quality advisory. Residents are advised to limit prolonged outdoor activities, especially for sensitive groups.\n\nOverall, expect cool, mostly dry conditions with a slight chance of drizzle.",
     "source": "llm",
     "reason": "",
-    "generated_at": "2027-01-02T00:43:08.799741+00:00",
+    "generated_at": "2027-01-02T07:05:48.971237+00:00",
     "trigger": "daily",
-    "target_time": "2027-01-03T00:00:00+00:00"
+    "target_time": "2027-01-03T06:00:00+00:00"
   }
 }

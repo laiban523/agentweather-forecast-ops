@@ -6,7 +6,7 @@
   "val_r2": 0.019455863644849414,
   "train_start": "2025-12-29T06:00:00+00:00",
   "train_end": "2026-12-02T00:00:00+00:00",
-  "is_champion": true,
+  "is_champion": false,
   "version": 4,
   "registered_at": "2027-01-01T00:43:00.953976+00:00",
   "artifact_file": "wind_direction__deep_pytorch_mlp.pt",
