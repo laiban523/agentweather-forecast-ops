@@ -1,0 +1,18 @@
+{
+  "metric": "humidity_pct",
+  "model_family": "deep_pytorch_mlp",
+  "val_rmse": 11.454514738571017,
+  "val_mae": 9.211572219463175,
+  "val_r2": 0.4044208763892029,
+  "train_start": "2025-12-29T06:00:00+00:00",
+  "train_end": "2026-12-03T00:00:00+00:00",
+  "is_champion": false,
+  "version": 9,
+  "registered_at": "2027-01-02T00:41:48.332824+00:00",
+  "artifact_file": "humidity_pct__deep_pytorch_mlp.pt",
+  "val_start": "2026-12-04T01:00:00+00:00",
+  "val_end": "2027-01-01T00:00:00+00:00",
+  "naive_rmse": 13.117770117559724,
+  "gap_hours": 24,
+  "features": 85
+}

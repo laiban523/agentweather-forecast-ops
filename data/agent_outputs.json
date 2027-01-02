@@ -1,15 +1,15 @@
 {
-  "updated_at": "2027-01-02T00:26:02.994775+00:00",
-  "mode": "hourly",
+  "updated_at": "2027-01-02T00:43:08.799741+00:00",
+  "mode": "daily",
   "issue_time": "2027-01-02T00:00:00+00:00",
   "target_time": "2027-01-03T00:00:00+00:00",
   "forecast": {
     "aqi": 136.4332760751248,
     "temperature_c": 10.9,
-    "precipitation_mm": 0.12489639709332323,
+    "precipitation_mm": 0.12489638909245201,
     "rain_probability_pct": 10.7887801195813,
     "humidity_pct": 65.0,
-    "uv_index": 0.0001921892776185949,
+    "uv_index": 0.00019159149819337483,
     "wind_speed": 0.9,
     "wind_direction": 343.88288860391305
   },
@@ -51,8 +51,8 @@
     },
     "uv_index": {
       "model": "classical_random_forest",
-      "version": 3,
-      "val_rmse": 0.43247077595889477,
+      "version": 4,
+      "val_rmse": 0.4200008703571107,
       "source": "local",
       "error": null
     },
@@ -191,8 +191,8 @@
       },
       "uv_index": {
         "rolling_rmse": 0.1926543289061289,
-        "validation_rmse": 0.43247077595889477,
-        "threshold": 0.6487061639383421,
+        "validation_rmse": 0.4200008703571107,
+        "threshold": 0.630001305535666,
         "matured_forecasts": 72,
         "drifted": false
       },
@@ -226,7 +226,7 @@
   "retrain_triggered": false,
   "errors": [],
   "llm": {
-    "calls": 0,
+    "calls": 1,
     "failed": 0,
     "failures": []
   },
@@ -259,11 +259,11 @@
     "quality_score": 97.0
   },
   "report": {
-    "text": "Isl\u0101m\u0101b\u0101d Saturday Weather Outlook  \n\nTemperatures will be 16.7\u202f\u00b0C with a heat index of 16.7\u202f\u00b0C. Humidity sits at 40\u202f% and light winds from the west at 2.7\u202fm/s. UV index is 2.9 and a light drizzle of 0.10\u202fmm/h is possible, with a 12\u202f% chance of rain.  \n\nAir quality is poor, measured at 134\u202fAQI, triggering an air\u2011quality advisory.  \n\nStay indoors and limit strenuous outdoor activity while the AQI remains at or above the 101 threshold.",
+    "text": "Islamabad Sunday Weather Outlook\n\nTemperatures will hover at 10.9 \u00b0C with a heat index of 10.9 \u00b0C and humidity at 65 %. Light rain is possible, with precipitation measured at 0.12 mm/h and an 11 % chance of rain. Winds will be light from the north at 0.9 m/s, and the UV index will remain at 0.0.\n\nAir quality is a concern, with an AQI of 136 AQI triggering an advisory; stay indoors and limit strenuous outdoor activity.",
     "source": "llm",
     "reason": "",
-    "generated_at": "2027-01-01T07:40:33.407779+00:00",
+    "generated_at": "2027-01-02T00:43:08.799741+00:00",
     "trigger": "daily",
-    "target_time": "2027-01-02T07:00:00+00:00"
+    "target_time": "2027-01-03T00:00:00+00:00"
   }
 }
