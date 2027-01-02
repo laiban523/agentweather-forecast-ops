@@ -1,17 +1,17 @@
 {
-  "updated_at": "2027-01-02T10:25:58.697857+00:00",
+  "updated_at": "2027-01-02T11:25:47.870193+00:00",
   "mode": "hourly",
-  "issue_time": "2027-01-02T10:00:00+00:00",
-  "target_time": "2027-01-03T10:00:00+00:00",
+  "issue_time": "2027-01-02T11:00:00+00:00",
+  "target_time": "2027-01-03T11:00:00+00:00",
   "forecast": {
-    "aqi": 147.059636042153,
-    "temperature_c": 16.0,
-    "precipitation_mm": 0.07330918374701975,
-    "rain_probability_pct": 18.149967485304227,
-    "humidity_pct": 53.0,
-    "uv_index": 1.930574128050299,
-    "wind_speed": 1.06,
-    "wind_direction": 272.4899851923988
+    "aqi": 153.85203867955218,
+    "temperature_c": 14.6,
+    "precipitation_mm": 0.064782635288738,
+    "rain_probability_pct": 16.395207723894924,
+    "humidity_pct": 65.0,
+    "uv_index": 1.2713178933895188,
+    "wind_speed": 0.54,
+    "wind_direction": 311.11019823741594
   },
   "models": {
     "aqi": {
@@ -76,9 +76,9 @@
       "hazard_id": "air_quality",
       "label": "Air quality",
       "metric": "aqi",
-      "severity": "advisory",
-      "value": 147.059636042153,
-      "threshold": 101.0,
+      "severity": "warning",
+      "value": 153.85203867955218,
+      "threshold": 151.0,
       "unit": "AQI",
       "direction": "above",
       "standard": "US EPA AQI"
@@ -88,9 +88,9 @@
     "data_drift": {
       "aqi": {
         "column": "aqi",
-        "psi": 2.053203428409671,
-        "ks_statistic": 0.269345238095238,
-        "ks_p_value": 9.846117001958281e-15,
+        "psi": 2.070767957362105,
+        "ks_statistic": 0.2738095238095237,
+        "ks_p_value": 3.2283802987212846e-15,
         "drift_psi": true,
         "drift_ks": false,
         "drifted": true,
@@ -98,7 +98,7 @@
       },
       "temperature_c": {
         "column": "temperature_c",
-        "psi": 0.9525872331220989,
+        "psi": 0.952973574591685,
         "ks_statistic": 0.2619047619047619,
         "ks_p_value": 6.050567449547347e-14,
         "drift_psi": true,
@@ -119,8 +119,8 @@
       "rain_probability_pct": {
         "column": "rain_probability_pct",
         "psi": 0.1671562658213669,
-        "ks_statistic": 0.25595238095238093,
-        "ks_p_value": 2.488498998549952e-13,
+        "ks_statistic": 0.2589285714285715,
+        "ks_p_value": 1.23230089717599e-13,
         "drift_psi": false,
         "drift_ks": false,
         "drifted": false,
@@ -128,7 +128,7 @@
       },
       "humidity_pct": {
         "column": "humidity_pct",
-        "psi": 0.1624842073374258,
+        "psi": 0.16366597301826852,
         "ks_statistic": 0.15029761904761907,
         "ks_p_value": 7.56767931893848e-05,
         "drift_psi": false,
@@ -148,9 +148,9 @@
       },
       "wind_speed": {
         "column": "wind_speed",
-        "psi": 0.4246483127002725,
-        "ks_statistic": 0.2559523809523809,
-        "ks_p_value": 2.488498998549952e-13,
+        "psi": 0.4166161291555284,
+        "ks_statistic": 0.2514880952380952,
+        "ks_p_value": 7.028212213754469e-13,
         "drift_psi": true,
         "drift_ks": false,
         "drifted": true,
@@ -158,9 +158,9 @@
       },
       "wind_direction": {
         "column": "wind_dir_cos",
-        "psi": 0.28194410393557323,
-        "ks_statistic": 0.18154761904761896,
-        "ks_p_value": 6.931157714956687e-07,
+        "psi": 0.2602221043393479,
+        "ks_statistic": 0.17708333333333326,
+        "ks_p_value": 1.4319477203954713e-06,
         "drift_psi": true,
         "drift_ks": false,
         "drifted": true,
@@ -169,35 +169,35 @@
     },
     "model_drift": {
       "aqi": {
-        "rolling_rmse": 10.167649513672066,
+        "rolling_rmse": 10.25801650176187,
         "validation_rmse": 21.53846036508789,
         "threshold": 32.307690547631836,
         "matured_forecasts": 72,
         "drifted": false
       },
       "precipitation_mm": {
-        "rolling_rmse": 0.09393258899008475,
+        "rolling_rmse": 0.09417560659413049,
         "validation_rmse": 0.4843823234832253,
         "threshold": 0.726573485224838,
         "matured_forecasts": 72,
         "drifted": false
       },
       "rain_probability_pct": {
-        "rolling_rmse": 1.5000065856348275,
+        "rolling_rmse": 2.4221348754081737,
         "validation_rmse": 28.5972591710536,
         "threshold": 42.895888756580405,
         "matured_forecasts": 72,
         "drifted": false
       },
       "uv_index": {
-        "rolling_rmse": 0.2745134027548174,
+        "rolling_rmse": 0.275081509266235,
         "validation_rmse": 0.4200008703571107,
         "threshold": 0.630001305535666,
         "matured_forecasts": 72,
         "drifted": false
       },
       "wind_direction": {
-        "rolling_rmse": 41.145693754170715,
+        "rolling_rmse": 41.22099350218717,
         "validation_rmse": 54.06481211553762,
         "threshold": 81.09721817330643,
         "matured_forecasts": 72,
@@ -225,44 +225,45 @@
   "retrain_triggered": false,
   "errors": [],
   "llm": {
-    "calls": 0,
+    "calls": 3,
     "failed": 0,
     "failures": []
   },
   "alert": {
-    "signature": "air_quality:advisory",
-    "issued_at": "2026-12-30T08:25:54.142971+00:00",
+    "signature": "air_quality:warning",
+    "issued_at": "2027-01-02T11:25:47.870193+00:00",
     "texts": {
-      "public": "Air quality is advisory with an AQI of 150. Expect cool temperatures around 14.4\u202f\u00b0C and light wind from the west at 3.5\u202fm/s. Limit outdoor activities if you feel any irritation.",
-      "sensitive_groups": "People with asthma, heart conditions, children, and the elderly should stay indoors as much as possible due to the advisory level AQI of 150. Keep windows closed and use air filtration if available.",
-      "outdoor_workers": "Construction, delivery, farm and street workers should reduce strenuous outdoor tasks and take frequent breaks in shaded or indoor areas. Wear protective masks to reduce inhalation of polluted air."
+      "public": "A warning for air quality is in effect with an AQI of 154. The temperature feels like 14.6 \u00b0C and light rain of 0.06 mm/h is possible. Limit prolonged outdoor activities if possible.",
+      "sensitive_groups": "Air quality warning: AQI 154 may affect children, the elderly, and those with asthma or heart conditions. Stay indoors, keep windows closed, and use air filtration if available.",
+      "outdoor_workers": "Air quality warning: AQI 154 requires you to reduce heavy exertion outdoors. Take frequent breaks in sheltered areas and wear protective masks if you must work outside."
     },
     "source": "llm",
     "reason": "",
     "audit": {
-      "alert_quality_score": 97.0,
+      "alert_quality_score": 96.7,
       "passed": true,
       "grounding_score": 100.0,
       "ungrounded_numbers": [],
-      "numbers_checked": 4,
+      "numbers_checked": 5,
       "missing_hazards": {},
       "missing_audiences": [],
       "llm_judge": "ok",
-      "llm_score": 80.0,
+      "llm_score": 78.0,
       "notes": [
-        "Vague phrase 'if you feel any irritation' lacks specificity",
-        "Missing specific mask recommendation for outdoor workers",
-        "No clear threshold for when to seek medical attention"
+        "Tone slightly urgent for public audience",
+        "Public advice could be more specific (e.g., limit outdoor activities to <30 min)",
+        "Sensitive groups section lacks mention of staying hydrated",
+        "Outdoor workers section could advise on mask type"
       ]
     },
-    "quality_score": 97.0
+    "quality_score": 96.7
   },
   "report": {
-    "text": "Isl\u200bamabad Sunday Weather Outlook\n\nTemperatures will hover around 13.2 \u00b0C with a heat index also at 13.2 \u00b0C. Light rain is possible, with precipitation measured at 0.06 mm/h and a rain probability of 13 %. Humidity will be 53 % and the UV index modest at 2.3.\n\nWinds will be light from the west at 1.0 m/s, blowing from 286\u00b0. The air\u2011quality index stands at 138 AQI, triggering an air\u2011quality advisory. Residents are advised to limit prolonged outdoor activities, especially for sensitive groups.\n\nOverall, expect cool, mostly dry conditions with a slight chance of drizzle.",
+    "text": "Islamabad Sunday Weather Update\n\nTemperatures will hover at 14.6 \u00b0C with a heat index of 14.6 \u00b0C, while humidity sits at 65 %. Light precipitation of 0.06 mm/h is possible, with a rain probability of 16 %. Winds will be gentle from the north-west at 0.5 m/s, and the UV index remains low at 1.3.\n\nAir quality is a concern, with an AQI of 154 AQI triggering a warning; residents should limit outdoor activities, especially for sensitive groups.",
     "source": "llm",
     "reason": "",
-    "generated_at": "2027-01-02T07:05:48.971237+00:00",
-    "trigger": "daily",
-    "target_time": "2027-01-03T06:00:00+00:00"
+    "generated_at": "2027-01-02T11:25:47.870193+00:00",
+    "trigger": "new_alert",
+    "target_time": "2027-01-03T11:00:00+00:00"
   }
 }
